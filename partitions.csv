@@ -1,0 +1,8 @@
+# Shifen Sticky partition table (32 MB flash, ESP32-S3).
+# ASCII only: IDF's partition tool reads this file with the Windows ANSI codec.
+# 4 MB factory app + 512 KiB "shifen" data partition for A/B pack and result state.
+# Name,   Type, SubType, Offset,   Size,     Flags
+nvs,      data, nvs,     0x9000,   0x6000,
+phy_init, data, phy,     0xF000,   0x1000,
+factory,  app,  factory, 0x10000,  0x400000,
+shifen,   data, 0x40,    0x410000, 0x80000,
