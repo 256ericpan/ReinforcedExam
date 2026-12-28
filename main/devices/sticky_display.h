@@ -8,6 +8,8 @@ class Canvas;
 
 constexpr uint16_t kStickyDisplayWidth = 800;
 constexpr uint16_t kStickyDisplayHeight = 480;
+constexpr uint16_t kStickyCanvasWidth = 480;
+constexpr uint16_t kStickyCanvasHeight = 800;
 
 // Initializes SPI2, powers and detects SSD1677/SSD2677, and creates the framebuffer.
 esp_err_t sticky_display_init();
@@ -18,13 +20,13 @@ Canvas *sticky_display_canvas();
 // Mode of the most recent successful refresh, for application diagnostics.
 const char *sticky_display_last_refresh_mode();
 
-// Rotates the logical framebuffer 180 degrees and sends it to the panel.
-// Canvas coordinates remain a normal 800 x 480, top-left-origin coordinate system.
+// Converts the logical 480 x 800 portrait framebuffer to the panel's native
+// 800 x 480 framebuffer, including the controller's 180-degree mapping.
 esp_err_t sticky_display_refresh();
 
 // Refreshes black-and-white changes made to Canvas since the previous refresh.
 // Sends a full comparison frame through the detected controller's driver;
-// that transfer and the physical 180-degree rotation are handled internally.
+// that transfer and the portrait-to-panel rotation are handled internally.
 // After 20 successful partial refreshes, or after a refresh failure, the
 // next partial request is promoted to a monochrome full refresh.
 esp_err_t sticky_display_refresh_partial();

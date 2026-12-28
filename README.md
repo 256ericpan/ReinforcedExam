@@ -1,7 +1,7 @@
 # 拾分终端 · reTerminal Sticky V1.0 firmware
 
 ESP-IDF v5.4 firmware for the **Seeed reTerminal Sticky V1.0** that turns the
-device into the 拾分 study assistant terminal: an 800×480 four-gray touch
+device into the 拾分 study assistant terminal: a **480×800 portrait** four-gray touch
 dashboard, a self-hosted SoftAP + HTTP sync API, and durable study-pack /
 review-result storage in internal flash (no SD card required).
 
@@ -45,12 +45,17 @@ factory image backup already exists at `backup\sticky-factory-2026-12-28.bin`.
 
 ## What works (first usable version)
 
-### UI — 800×480, Gray4, touch
+### UI — 480×800 portrait, Gray4, touch
 
-Bottom tabs (200×73 px touch targets): **今日 / 计划 / 记忆确认 / 记录**.
+Bottom tabs (120×68 px touch targets): **今日 / 计划 / 记忆确认 / 记录**.
 All actionable targets are at least 56 px high; taps are detected on GT911
 release and horizontal swipes (`sticky_touch`'s existing classifier) also
 switch tabs.
+
+The framebuffer is now a logical 480×800 portrait Canvas, rotated in software
+onto the panel's native 800×480 output; GT911 tap coordinates are transformed
+to the same portrait space. Plan shows 3 cards per page and the due-review
+list shows 6 issues per page to use the taller screen.
 
 - **今日** — exam title/date, headline, "最大提升机会" title + why, active main
   task title/detail/minutes, pending issue count and unfinished task count.

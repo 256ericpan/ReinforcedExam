@@ -1,5 +1,5 @@
 // Host-side layout smoke test / screenshot renderer for 拾分终端.
-// It compiles the same Canvas, CJK renderer and shifen_ui.cpp as the firmware
+// It compiles the same portrait Canvas, CJK renderer and shifen_ui.cpp as the firmware
 // against loaded copies of cjk16.bin / cjk24.bin, then writes PPM screenshots
 // and checks all touch targets are >= 56 px high and inside the screen.
 
@@ -64,8 +64,8 @@ void check_hotzones(const std::string &name, const std::vector<Hotzone> &hotzone
                         zone.w, zone.h, zone.x, zone.y);
             ++g_failures;
         }
-        if (zone.x < 0 || zone.y < 0 || zone.x + zone.w > 800 ||
-            zone.y + zone.h > 480) {
+        if (zone.x < 0 || zone.y < 0 || zone.x + zone.w > 480 ||
+            zone.y + zone.h > 800) {
             std::printf("FAIL %s: hotzone outside screen (%d,%d %dx%d)\n",
                         name.c_str(), zone.x, zone.y, zone.w, zone.h);
             ++g_failures;
@@ -100,7 +100,7 @@ int main(int argc, char **argv)
                 pack.issues.size(), pack.trainingPlan.size(), pack.tasks.size());
 
     std::vector<uint8_t> buffer(96000, 0);
-    Canvas canvas(800, 480, buffer.data(), buffer.size());
+    Canvas canvas(480, 800, buffer.data(), buffer.size());
     std::vector<Hotzone> hotzones;
 
     UiView view;

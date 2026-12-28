@@ -8,15 +8,17 @@
 
 namespace {
 
-constexpr int kScreenW = 800;
-constexpr int kScreenH = 480;
-constexpr int kMargin = 18;
-constexpr int kContentW = kScreenW - 2 * kMargin;  // 764
-constexpr int kContentBottom = 404;
-constexpr int kTabTop = 406;
-constexpr int kTabY = 407;
-constexpr int kTabH = 73;
-constexpr int kTabW = 200;
+constexpr int kScreenW = 480;
+constexpr int kScreenH = 800;
+constexpr int kMargin = 16;
+constexpr int kContentW = kScreenW - 2 * kMargin;  // 448
+constexpr int kContentBottom = 722;
+constexpr int kTabTop = 730;
+constexpr int kTabY = 731;
+constexpr int kTabH = 68;
+constexpr int kTabW = 120;
+constexpr int kActionY = 642;
+constexpr int kActionH = 60;
 
 const CjkFont &f16()
 {
@@ -142,29 +144,30 @@ void draw_pager(Canvas &canvas, int page, int pages, UiAction previous,
     }
     const bool has_previous = page > 0;
     const bool has_next = page + 1 < pages;
-    add_button(canvas, kMargin, 348, 150, 56,
+    add_button(canvas, kMargin, kActionY, 132, 56,
                has_previous ? previous : UiAction::None, 0, "上一页",
                has_previous ? ButtonStyle::Secondary : ButtonStyle::Disabled,
                hotzones);
-    add_button(canvas, 632, 348, 150, 56, has_next ? next : UiAction::None, 0,
+    add_button(canvas, kScreenW - kMargin - 132, kActionY, 132, 56,
+               has_next ? next : UiAction::None, 0,
                "下一页",
                has_next ? ButtonStyle::Secondary : ButtonStyle::Disabled,
                hotzones);
     const std::string indicator = "第 " + std::to_string(page + 1) + " / " +
                                   std::to_string(pages) + " 页";
-    draw_text_centered(canvas, 168, 364, 464, f16(), GrayLevel::DarkGray,
-                       indicator, 464);
+    draw_text_centered(canvas, 152, kActionY + 16, 176, f16(), GrayLevel::DarkGray,
+                       indicator, 176);
 }
 
 void draw_empty_block(Canvas &canvas, int title_y, const std::string &title,
                       const std::vector<std::string> &lines, int lines_y)
 {
-    draw_text_centered(canvas, 40, title_y, 720, f24(), GrayLevel::Black,
-                       title, 720);
+    draw_text_centered(canvas, kMargin, title_y, kContentW, f24(), GrayLevel::Black,
+                       title, kContentW);
     int y = lines_y;
     for (const std::string &line : lines) {
-        draw_text_centered(canvas, 40, y, 720, f16(), GrayLevel::DarkGray, line,
-                           720);
+        draw_text_centered(canvas, kMargin, y, kContentW, f16(), GrayLevel::DarkGray, line,
+                           kContentW);
         y += 28;
     }
 }
@@ -173,7 +176,7 @@ void draw_top_bar(Canvas &canvas, const UiView &view)
 {
     canvas.fill_rect(0, 0, kScreenW, 44, GrayLevel::Black);
     draw_text_line(canvas, kMargin, 10, f24(), GrayLevel::White, "拾分终端",
-                   180);
+                   100);
 
     std::string status;
     if (view.apWifi && view.apServer) {
@@ -189,10 +192,11 @@ void draw_top_bar(Canvas &canvas, const UiView &view)
         status = "热点未启动";
     }
     int width = text_width(f16(), status);
-    if (width > 460) {
-        width = 460;
+    const int status_max_width = kScreenW - 2 * kMargin - 104;
+    if (width > status_max_width) {
+        width = status_max_width;
     }
-    draw_text_line(canvas, 782 - width, 14, f16(), GrayLevel::White, status,
+    draw_text_line(canvas, kScreenW - kMargin - width, 14, f16(), GrayLevel::White, status,
                    width);
 }
 
@@ -237,10 +241,10 @@ void render_today(Canvas &canvas, const UiView &view)
     const std::string &date = pack.exam.date;
     const int date_width = date.empty() ? 0 : text_width(f16(), date);
     int title_width = kContentW;
-    if (date_width > 0 && date_width <= 280) {
-        draw_text_line(canvas, 782 - date_width, 55, f16(), GrayLevel::DarkGray,
+    if (date_width > 0 && date_width <= 180) {
+        draw_text_line(canvas, kScreenW - kMargin - date_width, 55, f16(), GrayLevel::DarkGray,
                        date, date_width);
-        title_width = kContentW - date_width - 16;
+        title_width = kContentW - date_width - 12;
     }
     draw_text_line(canvas, kMargin, 48, f24(), GrayLevel::Black, pack.exam.title,
                    title_width);
@@ -261,7 +265,7 @@ void render_today(Canvas &canvas, const UiView &view)
             divider_y = 82 + drawn.height + 4;
         }
     }
-    canvas.draw_line(kMargin, divider_y, 781, divider_y, GrayLevel::DarkGray);
+    canvas.draw_line(kMargin, divider_y, kScreenW - kMargin - 1, divider_y, GrayLevel::DarkGray);
 
     int y = divider_y + 8;
     draw_text_line(canvas, kMargin, y, f16(), GrayLevel::DarkGray,
@@ -290,10 +294,10 @@ void render_today(Canvas &canvas, const UiView &view)
         if (task->minutes > 0) {
             minutes = "约 " + std::to_string(task->minutes) + " 分钟";
             minutes_width = text_width(f16(), minutes);
-            if (minutes_width > 240) {
+            if (minutes_width > 170) {
                 minutes_width = 0;
             } else {
-                draw_text_line(canvas, 782 - minutes_width, y + 6, f16(),
+                draw_text_line(canvas, kScreenW - kMargin - minutes_width, y + 6, f16(),
                                GrayLevel::DarkGray, minutes, minutes_width);
             }
         }
@@ -309,11 +313,11 @@ void render_today(Canvas &canvas, const UiView &view)
                        "今天没有未完成的任务，休息一下。", kContentW);
     }
 
-    canvas.draw_line(kMargin, 356, 781, 356, GrayLevel::DarkGray);
+    canvas.draw_line(kMargin, 666, kScreenW - kMargin - 1, 666, GrayLevel::DarkGray);
     const std::string stats =
         "待确认 " + std::to_string(view.due.size()) + " 题  ·  未完成任务 " +
         std::to_string(pack.pendingTaskCount()) + " 个";
-    draw_text_line(canvas, kMargin, 364, f16(), GrayLevel::Black, stats,
+    draw_text_line(canvas, kMargin, 674, f16(), GrayLevel::Black, stats,
                    kContentW);
 }
 
@@ -338,7 +342,7 @@ void render_plan(Canvas &canvas, const UiView &view, const UiState &state,
     const std::string indicator =
         std::to_string(page + 1) + " / " + std::to_string(pages);
     const int indicator_width = text_width(f16(), indicator);
-    draw_text_line(canvas, 782 - indicator_width, 55, f16(),
+    draw_text_line(canvas, kScreenW - kMargin - indicator_width, 55, f16(),
                    GrayLevel::DarkGray, indicator, indicator_width);
     const std::string summary =
         "任务 " + std::to_string(pack.doneTaskCount()) + "/" +
@@ -367,8 +371,8 @@ void render_plan(Canvas &canvas, const UiView &view, const UiState &state,
         canvas.fill_rect(kMargin, card_y, kContentW, 117, GrayLevel::White);
         canvas.draw_rect(kMargin, card_y, kContentW, 117, GrayLevel::DarkGray);
         canvas.fill_rect(kMargin, card_y, 5, 117, GrayLevel::Black);
-        const int text_x = 36;
-        const int text_width_limit = 736;
+        const int text_x = 30;
+        const int text_width_limit = kContentW - 24;
         std::string meta = "第 " + std::to_string(day.day) + " 天";
         if (day.minutes > 0) {
             meta += "  ·  " + std::to_string(day.minutes) + " 分钟";
@@ -416,19 +420,19 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
         meta += " · 第 " + std::to_string(position + 1) + " / " +
                 std::to_string(view.due.size()) + " 题";
     }
-    draw_text_line(canvas, kMargin, 50, f16(), GrayLevel::DarkGray, meta, 420);
+    draw_text_line(canvas, kMargin, 50, f16(), GrayLevel::DarkGray, meta, kContentW);
     std::string right = subject_label(issue.subject);
     if (issue.stage > 0) {
         right += " · 第 " + std::to_string(issue.stage) + " 阶段";
     }
     const int right_width = text_width(f16(), right);
-    if (right_width <= 280) {
-        draw_text_line(canvas, 782 - right_width, 50, f16(),
+    if (right_width <= 196) {
+        draw_text_line(canvas, kScreenW - kMargin - right_width, 50, f16(),
                        GrayLevel::DarkGray, right, right_width);
     }
     draw_text_line(canvas, kMargin, 74, f24(), GrayLevel::Black, issue.title,
                    kContentW);
-    canvas.draw_line(kMargin, 110, 781, 110, GrayLevel::DarkGray);
+    canvas.draw_line(kMargin, 110, kScreenW - kMargin - 1, 110, GrayLevel::DarkGray);
 
     if (state.reviewView == 1) {
         draw_text_line(canvas, kMargin, 116, f16(), GrayLevel::DarkGray,
@@ -445,9 +449,10 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
             draw_text_wrapped(canvas, kMargin, 142, kContentW, f16(),
                               GrayLevel::Black, question, 8, 24);
         }
-        add_button(canvas, 18, 348, 180, 56, UiAction::ReviewBack, 0,
+        add_button(canvas, kMargin, kActionY, 132, kActionH, UiAction::ReviewBack, 0,
                    "返回列表", ButtonStyle::Secondary, hotzones);
-        add_button(canvas, 208, 348, 574, 56, UiAction::ReviewShowAnswer, 0,
+        add_button(canvas, kMargin + 140, kActionY, kContentW - 140, kActionH,
+                   UiAction::ReviewShowAnswer, 0,
                    "显示答案", ButtonStyle::Primary, hotzones);
         return;
     }
@@ -463,7 +468,7 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
     const std::string answer =
         issue.checkAnswer.empty() ? "（没有参考答案）" : issue.checkAnswer;
     const int answer_y = 198;
-    const int answer_limit_y = 340;
+    const int answer_limit_y = 624;
     int answer_bottom = answer_y;
     const TextMeasure measure =
         measure_text_wrapped(f24(), answer, kContentW, 3);
@@ -473,27 +478,28 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
             answer, 3, 31);
         answer_bottom = answer_y + drawn.height;
     } else {
+        const int max_lines = std::max(1, (answer_limit_y - answer_y) / 20);
         const WrappedText drawn = draw_text_wrapped(
             canvas, kMargin, answer_y, kContentW, f16(), GrayLevel::Black,
-            answer, 7, 20);
+            answer, max_lines, 20);
         answer_bottom = answer_y + drawn.height;
     }
     if (!issue.advice.empty()) {
         const int advice_y = answer_bottom + 4;
         const int available = (answer_limit_y - advice_y) / 21;
         if (available > 0) {
-            const int max_lines = std::min(available, 2);
+            const int max_lines = std::min(available, 3);
             draw_text_wrapped(canvas, kMargin, advice_y, kContentW, f16(),
                               GrayLevel::DarkGray, "提示：" + issue.advice,
                               max_lines, 21);
         }
     }
 
-    add_button(canvas, 18, 342, 249, 62, UiAction::RateGood, 0, "记住了",
+    add_button(canvas, kMargin, kActionY, 144, 62, UiAction::RateGood, 0, "记住了",
                ButtonStyle::Primary, hotzones);
-    add_button(canvas, 275, 342, 249, 62, UiAction::RateHard, 0, "有点模糊",
+    add_button(canvas, kMargin + 152, kActionY, 144, 62, UiAction::RateHard, 0, "有点模糊",
                ButtonStyle::Dark, hotzones);
-    add_button(canvas, 532, 342, 249, 62, UiAction::RateAgain, 0, "忘了",
+    add_button(canvas, kMargin + 304, kActionY, 144, 62, UiAction::RateAgain, 0, "忘了",
                ButtonStyle::Light, hotzones);
 }
 
@@ -519,11 +525,11 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
     const std::string left =
         "待确认 " + std::to_string(view.due.size()) + " 题  ·  本轮已确认 " +
         std::to_string(view.confirmed) + " 题";
-    draw_text_line(canvas, kMargin, 50, f16(), GrayLevel::Black, left, 500);
+    draw_text_line(canvas, kMargin, 50, f16(), GrayLevel::Black, left, kContentW);
     if (!state.toast.empty()) {
         const int toast_width = text_width(f16(), state.toast);
-        if (toast_width <= 260) {
-            draw_text_line(canvas, 782 - toast_width, 50, f16(),
+        if (toast_width <= 160) {
+            draw_text_line(canvas, kScreenW - kMargin - toast_width, 50, f16(),
                            GrayLevel::Black, state.toast, toast_width);
         }
     }
@@ -562,14 +568,14 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
         canvas.fill_rect(kMargin, row_y, kContentW, 62, GrayLevel::White);
         canvas.draw_rect(kMargin, row_y, kContentW, 62, GrayLevel::DarkGray);
         draw_text_line(canvas, 28, row_y + 4, f24(), GrayLevel::Black,
-                       issue.title, 744);
+                       issue.title, kContentW - 24);
         std::string meta = subject_label(issue.subject);
         if (issue.stage > 0) {
             meta += " · 第 " + std::to_string(issue.stage) + " 阶段";
         }
         meta += " · 点按开始确认";
         draw_text_line(canvas, 28, row_y + 37, f16(), GrayLevel::DarkGray, meta,
-                       744);
+                       kContentW - 24);
         hotzones.push_back(Hotzone{kMargin, row_y, kContentW, 62,
                                    UiAction::IssueOpen, issue_index});
     }
@@ -585,10 +591,10 @@ void render_records(Canvas &canvas, const UiView &view)
     const std::string pending =
         "待回传 " + std::to_string(view.pendingEvents) + " 条";
     int pending_width = text_width(f24(), pending);
-    if (pending_width > 360) {
-        pending_width = 360;
+    if (pending_width > 180) {
+        pending_width = 180;
     }
-    draw_text_line(canvas, 782 - pending_width, 48, f24(), GrayLevel::Black,
+    draw_text_line(canvas, kScreenW - kMargin - pending_width, 48, f24(), GrayLevel::Black,
                    pending, pending_width);
 
     const std::string pack_line =
@@ -599,12 +605,12 @@ void render_records(Canvas &canvas, const UiView &view)
         view.lastSyncAt > 0 ? "上次同步 " + relative_time(view.nowMs, view.lastSyncAt)
                             : "上次同步 —";
     int sync_width = text_width(f16(), sync_line);
-    if (sync_width > 280) {
-        sync_width = 280;
+    if (sync_width > 170) {
+        sync_width = 170;
     }
     draw_text_line(canvas, kMargin, 82, f16(), GrayLevel::DarkGray, pack_line,
-                   std::max(60, kContentW - sync_width - 14));
-    draw_text_line(canvas, 782 - sync_width, 82, f16(), GrayLevel::DarkGray,
+                   std::max(60, kContentW - sync_width - 10));
+    draw_text_line(canvas, kScreenW - kMargin - sync_width, 82, f16(), GrayLevel::DarkGray,
                    sync_line, sync_width);
 
     draw_text_line(canvas, kMargin, 108, f16(), GrayLevel::DarkGray, "最近确认",
@@ -621,12 +627,12 @@ void render_records(Canvas &canvas, const UiView &view)
             const RecentConfirmation &entry = view.recent[i];
             const std::string rating = rating_label(entry.rating);
             int rating_width = text_width(f16(), rating);
-            if (rating_width > 110) {
-                rating_width = 110;
+            if (rating_width > 100) {
+                rating_width = 100;
             }
             draw_text_line(canvas, kMargin, y, f16(), GrayLevel::Black,
                            entry.title, kContentW - rating_width - 14);
-            draw_text_line(canvas, 782 - rating_width, y, f16(),
+            draw_text_line(canvas, kScreenW - kMargin - rating_width, y, f16(),
                            GrayLevel::Black, rating, rating_width);
             const std::string meta = relative_time(view.nowMs, entry.deviceAt) +
                                      "  ·  第 " +
@@ -638,37 +644,38 @@ void render_records(Canvas &canvas, const UiView &view)
     }
 
     // Connect info box (fixed bottom area).
-    const int box_y = 276;
-    const int box_h = 128;
+    const int box_y = 492;
+    const int box_h = 216;
     canvas.fill_rect(kMargin, box_y, kContentW, box_h, GrayLevel::White);
     canvas.draw_rect(kMargin, box_y, kContentW, box_h, GrayLevel::Black);
     canvas.draw_rect(kMargin + 1, box_y + 1, kContentW - 2, box_h - 2,
                      GrayLevel::Black);
-    draw_text_line(canvas, 30, box_y + 6, f16(), GrayLevel::DarkGray,
-                   "手机同步", 744);
+    const int inner_x = kMargin + 12;
+    const int inner_w = kContentW - 24;
+    draw_text_line(canvas, inner_x, box_y + 8, f16(), GrayLevel::DarkGray,
+                   "手机同步", inner_w);
     if (view.apWifi && view.apServer) {
-        draw_text_line(canvas, 30, box_y + 26, f24(), GrayLevel::Black,
-                       "热点  " + view.apSsid, 744);
-        draw_text_line(canvas, 30, box_y + 54, f24(), GrayLevel::Black,
-                       "密码  " + view.apPassword, 744);
-        draw_text_line(canvas, 30, box_y + 82, f16(), GrayLevel::Black,
-                       "地址  http://192.168.4.1", 744);
-        draw_text_line(canvas, 30, box_y + 104, f16(), GrayLevel::DarkGray,
-                       "连上热点后，在手机周测本「复盘 → 同步到 Sticky」点同步。",
-                       744);
+        draw_text_line(canvas, inner_x, box_y + 32, f24(), GrayLevel::Black,
+                       "热点  " + view.apSsid, inner_w);
+        draw_text_line(canvas, inner_x, box_y + 66, f24(), GrayLevel::Black,
+                       "密码  " + view.apPassword, inner_w);
+        draw_text_line(canvas, inner_x, box_y + 102, f16(), GrayLevel::Black,
+                       "地址  http://192.168.4.1", inner_w);
+        draw_text_wrapped(canvas, inner_x, box_y + 132, inner_w, f16(), GrayLevel::DarkGray,
+                          "连上热点后，在手机周测本「终端」页点「与 Sticky 同步」", 3, 22);
     } else {
         const std::string reason =
             view.apError.empty() ? "热点尚未启动，请重启后再试。"
                                  : "热点 " + view.apSsid + " 未启动：" + view.apError;
-        draw_text_wrapped(canvas, 30, box_y + 28, 740, f16(), GrayLevel::Black,
+        draw_text_wrapped(canvas, inner_x, box_y + 32, inner_w, f16(), GrayLevel::Black,
                           reason, 2, 21);
-        draw_text_line(canvas, 30, box_y + 78, f16(), GrayLevel::DarkGray,
+        draw_text_wrapped(canvas, inner_x, box_y + 86, inner_w, f16(), GrayLevel::DarkGray,
                        "离线学习与记忆确认不受影响；联网请重启设备后再试。",
-                       744);
+                       3, 21);
         if (!view.apPassword.empty()) {
-            draw_text_line(canvas, 30, box_y + 102, f16(),
+            draw_text_line(canvas, inner_x, box_y + 156, f16(),
                            GrayLevel::DarkGray,
-                           "预设密码  " + view.apPassword, 744);
+                           "预设密码  " + view.apPassword, inner_w);
         }
     }
 }
@@ -681,9 +688,9 @@ void draw_error_in_top_bar(Canvas &canvas, const std::string &error)
     if (error.empty()) {
         return;
     }
-    canvas.fill_rect(196, 0, 604, 44, GrayLevel::Black);
-    draw_text_line(canvas, 204, 14, f16(), GrayLevel::White, "注意：" + error,
-                   568);
+    canvas.fill_rect(124, 0, kScreenW - 124, 44, GrayLevel::Black);
+    draw_text_line(canvas, 132, 14, f16(), GrayLevel::White, "注意：" + error,
+                   kScreenW - 140);
 }
 
 }  // namespace

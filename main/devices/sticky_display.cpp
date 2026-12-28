@@ -19,6 +19,8 @@ namespace {
 
 constexpr size_t kFramebufferStride = kStickyDisplayWidth / 4U;
 constexpr size_t kFramebufferSize = kFramebufferStride * kStickyDisplayHeight;
+constexpr size_t kCanvasStride = kStickyCanvasWidth / 4U;
+constexpr size_t kCanvasSize = kCanvasStride * kStickyCanvasHeight;
 constexpr size_t kMonochromeStride = kStickyDisplayWidth / 8U;
 
 seeed_epaper_panel_handle_t s_panel = nullptr;
@@ -59,21 +61,23 @@ esp_err_t finish_refresh(esp_err_t result, bool partial, bool gray4 = false)
     return ESP_OK;
 }
 
-uint8_t reverse_pixel_order(uint8_t packed_pixels)
+// Keep the app in normal top-left-origin 480 x 800 portrait coordinates.
+// The panel receives the same 800 x 480 byte stream as the official adapter
+// (including its 180-degree transform); rotating here gives a portrait view.
+void rotate_portrait_to_panel(const uint8_t *source, uint8_t *destination)
 {
-    return static_cast<uint8_t>(((packed_pixels & 0x03U) << 6) |
-                                ((packed_pixels & 0x0CU) << 2) |
-                                ((packed_pixels & 0x30U) >> 2) |
-                                ((packed_pixels & 0xC0U) >> 6));
-}
-
-void rotate_framebuffer_180(const uint8_t *source, uint8_t *destination)
-{
-    // Four 2-bit pixels are packed into each byte. Reversing both the byte
-    // order and the four pixel groups produces a complete 180-degree rotation.
-    for (size_t source_index = 0; source_index < kFramebufferSize; ++source_index) {
-        const size_t destination_index = kFramebufferSize - 1U - source_index;
-        destination[destination_index] = reverse_pixel_order(source[source_index]);
+    std::memset(destination, 0xFF, kFramebufferSize);
+    for (size_t y = 0; y < kStickyCanvasHeight; ++y) {
+        for (size_t x = 0; x < kStickyCanvasWidth; ++x) {
+            const uint8_t packed = source[y * kCanvasStride + x / 4U];
+            const uint8_t value = static_cast<uint8_t>((packed >> ((3U - (x & 3U)) * 2U)) & 3U);
+            const size_t destination_x = kStickyDisplayWidth - 1U - y;
+            const size_t destination_y = x;
+            const size_t index = destination_y * kFramebufferStride + destination_x / 4U;
+            const uint8_t shift = static_cast<uint8_t>((3U - (destination_x & 3U)) * 2U);
+            destination[index] = static_cast<uint8_t>(
+                (destination[index] & ~(3U << shift)) | (value << shift));
+        }
     }
 }
 
@@ -182,7 +186,7 @@ static esp_err_t initialize_display()
              detected_model == SEEED_EPAPER_PANEL_SSD2677 ? "SSD2677" : "SSD1677");
 
     s_framebuffer = static_cast<uint8_t *>(
-        heap_caps_malloc(kFramebufferSize, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
+        heap_caps_malloc(kCanvasSize, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
     s_rotated_framebuffer = static_cast<uint8_t *>(
         heap_caps_malloc(kFramebufferSize, MALLOC_CAP_SPIRAM | MALLOC_CAP_8BIT));
     if (s_framebuffer == nullptr || s_rotated_framebuffer == nullptr) {
@@ -194,7 +198,7 @@ static esp_err_t initialize_display()
     }
 
     s_canvas = new (std::nothrow)
-        Canvas(kStickyDisplayWidth, kStickyDisplayHeight, s_framebuffer, kFramebufferSize);
+        Canvas(kStickyCanvasWidth, kStickyCanvasHeight, s_framebuffer, kCanvasSize);
     if (s_canvas == nullptr) {
         heap_caps_free(s_framebuffer);
         heap_caps_free(s_rotated_framebuffer);
@@ -258,13 +262,13 @@ esp_err_t sticky_display_refresh()
         return ESP_ERR_INVALID_STATE;
     }
 
-    rotate_framebuffer_180(s_canvas->data(), s_rotated_framebuffer);
+    rotate_portrait_to_panel(s_canvas->data(), s_rotated_framebuffer);
 
     const seeed_epaper_area_t full_screen = {
         0, 0, kStickyDisplayWidth, kStickyDisplayHeight,
     };
     const esp_err_t write_result = seeed_epaper_panel_write_bitmap_gray4(
-        s_panel, &full_screen, s_rotated_framebuffer, s_canvas->stride());
+        s_panel, &full_screen, s_rotated_framebuffer, kFramebufferStride);
     if (write_result != ESP_OK) return finish_refresh(write_result, false);
     ESP_LOGD("sticky_display", "Refresh: Gray4 full");
     return finish_refresh(seeed_epaper_panel_commit(
@@ -286,7 +290,7 @@ esp_err_t sticky_display_refresh_partial()
     // Submit a complete monochrome comparison frame for either controller.
     // The official component handles the controller-specific previous/current
     // data format. Callers should change only the intended Canvas area.
-    rotate_framebuffer_180(s_canvas->data(), s_rotated_framebuffer);
+    rotate_portrait_to_panel(s_canvas->data(), s_rotated_framebuffer);
     convert_gray4_to_monochrome_in_place(s_rotated_framebuffer);
 
     const seeed_epaper_area_t full_screen = {
@@ -310,7 +314,7 @@ esp_err_t sticky_display_refresh_monochrome()
         return ESP_ERR_INVALID_STATE;
     }
 
-    rotate_framebuffer_180(s_canvas->data(), s_rotated_framebuffer);
+    rotate_portrait_to_panel(s_canvas->data(), s_rotated_framebuffer);
     convert_gray4_to_monochrome_in_place(s_rotated_framebuffer);
 
     const seeed_epaper_area_t full_screen = {

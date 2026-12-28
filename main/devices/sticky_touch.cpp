@@ -74,12 +74,13 @@ void transform_touch_coordinate(uint16_t touch_x,
     const uint16_t framebuffer_x = kDisplayWidth - portrait_y - 1U;
     const uint16_t framebuffer_y = portrait_x;
 
-    // sticky_display rotates the framebuffer by 180 degrees before sending it
-    // to the panel. GT911 coordinates are independent of that display-layer
-    // rotation, so apply the same rotation here and expose normal physical
-    // screen coordinates to the app.
-    display_x = kDisplayWidth - framebuffer_x - 1U;
-    display_y = kDisplayHeight - framebuffer_y - 1U;
+    // The app now uses the panel's natural portrait orientation. These are
+    // the same top-left-origin coordinates the old landscape transform was
+    // derived from, so taps line up with the 480 x 800 portrait Canvas.
+    (void)framebuffer_x;
+    (void)framebuffer_y;
+    display_x = portrait_x;
+    display_y = portrait_y;
 }
 
 bool classify_horizontal_swipe(AppEvent &event)

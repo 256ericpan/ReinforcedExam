@@ -8,8 +8,8 @@
 #include "canvas.h"
 #include "study_pack.h"
 
-// Pure rendering + hit zones for the 800x480 dashboard.  No network, flash or
-// FreeRTOS calls happen here; the app loop owns state transitions.
+// Pure rendering + hit zones for the 480x800 portrait terminal. No network,
+// flash or FreeRTOS calls happen here; the app loop owns state transitions.
 
 enum class UiAction : uint8_t {
     None = 0,
@@ -75,8 +75,8 @@ struct UiState {
 };
 
 constexpr int kUiPageCount = 4;
-constexpr int kUiPlanPerPage = 2;
-constexpr int kUiReviewPerPage = 4;
+constexpr int kUiPlanPerPage = 3;
+constexpr int kUiReviewPerPage = 6;
 
 int ui_plan_pages(const StudyPack *pack);
 int ui_review_pages(size_t due_count);
