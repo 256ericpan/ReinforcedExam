@@ -1,4 +1,4 @@
-// Host-side layout smoke test / screenshot renderer for 拾分终端.
+// Host-side layout smoke test / screenshot renderer for 进击的中学生AttackOfStudent.
 // It compiles the same portrait Canvas, CJK renderer and shifen_ui.cpp as the firmware
 // against loaded copies of cjk16.bin / cjk24.bin, then writes PPM screenshots
 // and checks all touch targets are >= 56 px high and inside the screen.

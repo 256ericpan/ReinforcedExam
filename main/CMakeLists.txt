@@ -1,6 +1,6 @@
 idf_component_register(
     SRCS
-         # 拾分终端 application
+         # 进击的中学生AttackOfStudent application
          "main.cpp"
          "shifen_app.cpp"
          "shifen_time.cpp"

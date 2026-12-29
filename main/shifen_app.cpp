@@ -419,7 +419,7 @@ void shifen_app_start()
 {
     esp_log_level_set("gpio", ESP_LOG_WARN);
     esp_log_level_set("sdspi_transaction", ESP_LOG_WARN);
-    ESP_LOGI(kTag, "拾分终端 firmware %s booting", SHIFEN_FIRMWARE_VERSION);
+    ESP_LOGI(kTag, "进击的中学生AttackOfStudent firmware %s booting", SHIFEN_FIRMWARE_VERSION);
 
     // Must be installed before the first cJSON call (store init, HTTP tasks).
     init_cjson_allocator();

@@ -1,7 +1,7 @@
-# 拾分终端 · reTerminal Sticky V1.0 firmware
+# 进击的中学生AttackOfStudent · reTerminal Sticky V1.0 firmware
 
 ESP-IDF v5.4 firmware for the **Seeed reTerminal Sticky V1.0** that turns the
-device into the 拾分 study assistant terminal: a **480×800 portrait** four-gray touch
+device into the **进击的中学生AttackOfStudent** study assistant terminal: a **480×800 portrait** four-gray touch
 dashboard, a self-hosted SoftAP + HTTP sync API, and durable study-pack /
 review-result storage in internal flash (no SD card required).
 

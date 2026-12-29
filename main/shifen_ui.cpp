@@ -175,8 +175,11 @@ void draw_empty_block(Canvas &canvas, int title_y, const std::string &title,
 void draw_top_bar(Canvas &canvas, const UiView &view)
 {
     canvas.fill_rect(0, 0, kScreenW, 44, GrayLevel::Black);
-    draw_text_line(canvas, kMargin, 10, f24(), GrayLevel::White, "拾分终端",
-                   100);
+    constexpr int kMaxBrandWidth = 250;
+    int brand_width = text_width(f16(), "进击的中学生AttackOfStudent");
+    if (brand_width > kMaxBrandWidth) brand_width = kMaxBrandWidth;
+    draw_text_line(canvas, kMargin, 14, f16(), GrayLevel::White,
+                   "进击的中学生AttackOfStudent", brand_width);
 
     std::string status;
     if (view.apWifi && view.apServer) {
@@ -192,7 +195,7 @@ void draw_top_bar(Canvas &canvas, const UiView &view)
         status = "热点未启动";
     }
     int width = text_width(f16(), status);
-    const int status_max_width = kScreenW - 2 * kMargin - 104;
+    const int status_max_width = kScreenW - 2 * kMargin - brand_width - 8;
     if (width > status_max_width) {
         width = status_max_width;
     }
