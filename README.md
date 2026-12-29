@@ -1,5 +1,7 @@
 # 进击的中学生AttackOfStudent · reTerminal Sticky V1.0 firmware
 
+**使用指南 / User guide:** [简体中文](docs/USER-GUIDE.zh-CN.md) · [English](docs/USER-GUIDE.en.md)
+
 ESP-IDF v5.4 firmware for the **Seeed reTerminal Sticky V1.0** that turns the
 device into the **进击的中学生AttackOfStudent** study assistant terminal: a **480×800 portrait** four-gray touch
 dashboard, a self-hosted SoftAP + HTTP sync API, and durable study-pack /
@@ -11,6 +13,12 @@ review-result storage in internal flash (no SD card required).
 - The official dashboard READMEs are kept in `backup/official-dashboard-README*.md`.
   The old official sources remain in `main/app`, `main/pages` and
   `main/devices` for reference but are not linked into this firmware.
+
+![Portrait terminal preview](docs/screenshots/terminal-today.png)
+
+More feature screenshots (phone workbook + terminal) are in the [Chinese guide](docs/USER-GUIDE.zh-CN.md#1-功能截图)
+and [English guide](docs/USER-GUIDE.en.md#1-feature-screenshots),
+or browse [`docs/screenshots/`](docs/screenshots/).
 
 ## Build
 
