@@ -110,7 +110,7 @@ Repeated syncs do not apply the same review twice; stale revision or conflicting
 
 ### Connecting
 
-1. Power on Sticky. The top bar should show **热点已开**. The phone can now see `Shifen-Sticky-XXXX`.
+1. Power on Sticky. If the screen says **已进入省电休眠**, press the **AI button** to wake it. The top bar should then show **热点已开**, and the phone can see `Shifen-Sticky-XXXX`.
 2. Join that Wi-Fi network on the phone; the password is on the terminal’s Records page.
 3. On the phone open **终端** → **与 Sticky 同步**.
 4. Wait for **同步完成：Sticky 上现在是……**. You can then reconnect the phone to its usual Wi-Fi.
@@ -122,10 +122,21 @@ Repeated syncs do not apply the same review twice; stale revision or conflicting
 - Only issues due at pack-generation time are sent. Time passing while offline does not unlock new issues; sync again to get the next due set.
 - Sticky never calls DeepSeek, needs no internet, and stores no API key.
 
+### Power saving and sleep
+
+- **On battery, after about 2 minutes without input**: Sticky enters deep sleep automatically. The Wi-Fi hotspot, touch polling and display refresh stop; the e-paper keeps a sleep notice on screen.
+- **Manually**: hold the **AI button for about 2 seconds** to sleep immediately. A short AI press refreshes the current page.
+- **Wake**: press the **AI button**. The device boots back to Today; the study pack, queued results and memory-check history are in flash and are not lost.
+- **On external USB power** Sticky does not sleep automatically and the hotspot stays available for setup/debugging. After unplugging, the two-minute idle timer starts from the last touch, button press or sync-driven update.
+- If the hotspot disappears, wake with the AI button. No reconfiguration is needed.
+
 ## 5. FAQ
 
 **The phone cannot reach Sticky.**  
-Check that Wi-Fi is connected to `Shifen-Sticky-XXXX` and that the terminal shows the hotspot is up on its Records page. No internet while on this hotspot is expected. If the HTTPS-installed PWA is blocked by mixed-content/private-network policy, use the single-file `file://` build.
+Press the **AI button** to wake Sticky and wait for **热点已开**; check that Wi-Fi is connected to `Shifen-Sticky-XXXX` and that the terminal shows the hotspot is up on its Records page. No internet while on this hotspot is expected. If the HTTPS-installed PWA is blocked by mixed-content/private-network policy, use the single-file `file://` build.
+
+**The hotspot disappeared after a while — is it broken?**  
+No. On battery, about two idle minutes triggers deep sleep to save power and the hotspot closes. Press the AI button to wake and restore it. With USB power attached it does not auto-sleep.
 
 **Tapping 1 分钟自测 shows no questions.**  
 The dialog opens immediately and shows a loading state. If the API key is missing or the request fails, the message appears inside the dialog. Check **备份 → 模型连接** and retry.
@@ -151,6 +162,7 @@ No. The repository contains source code, documentation, licences and sample scre
 - Chinese glyphs cover common GB2312 characters plus extra punctuation; emoji are not supported.
 - The terminal holds the current pack/issue state; historical reports stay in the phone archive.
 - Task check-off on the terminal is not implemented; a deeper terminal settings page is future work.
+- Automatic sleep (battery, 2-minute idle) is implemented and compiles; the real-world battery gain still needs a flash and a device check.
 - The single-file `file://` build is the primary phone path verified for real-device sync.
 
 ## 7. Development

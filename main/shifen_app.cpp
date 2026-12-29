@@ -18,8 +18,10 @@
 #include "shifen_time.h"
 #include "shifen_ui.h"
 #include "shifen_version.h"
+#include "sticky_buttons.h"
 #include "sticky_charger.h"
 #include "sticky_display.h"
+#include "sticky_power.h"
 #include "sticky_rtc.h"
 #include "sticky_sht40.h"
 #include "sticky_store.h"
@@ -33,6 +35,7 @@ constexpr char kTag[] = "shifen_app";
 constexpr uint32_t kTapQueueLength = 1;  // latest tap wins (input coalescing)
 constexpr TickType_t kIdlePoll = pdMS_TO_TICKS(120);
 constexpr TickType_t kStandbyAfter = pdMS_TO_TICKS(1000);
+constexpr TickType_t kAutoSleepAfter = pdMS_TO_TICKS(2 * 60 * 1000);
 
 struct TouchTap {
     uint16_t x;
@@ -77,6 +80,33 @@ void init_cjson_allocator()
 void post_state_changed()
 {
     s_state_dirty.store(true);
+}
+
+bool external_power_present()
+{
+    bool external = false;
+    return sticky_charger_read(external) == ESP_OK && external;
+}
+
+[[noreturn]] void enter_deep_sleep(Canvas &canvas, const char *reason)
+{
+    ESP_LOGI(kTag, "Preparing deep sleep (%s)", reason);
+    ui_render_sleep(canvas);
+    const esp_err_t refresh_result = sticky_display_refresh();
+    if (refresh_result != ESP_OK) {
+        ESP_LOGW(kTag, "sleep page refresh failed: %s",
+                 esp_err_to_name(refresh_result));
+    }
+    const esp_err_t touch_result = sticky_touch_stop();
+    if (touch_result != ESP_OK) {
+        ESP_LOGW(kTag, "touch stop failed: %s", esp_err_to_name(touch_result));
+    }
+    const esp_err_t display_result = sticky_display_sleep();
+    if (display_result != ESP_OK) {
+        ESP_LOGW(kTag, "display sleep failed: %s",
+                 esp_err_to_name(display_result));
+    }
+    sticky_power_enter_deep_sleep();
 }
 
 void on_touch_tap(uint16_t x, uint16_t y)
@@ -420,6 +450,7 @@ void shifen_app_start()
     esp_log_level_set("gpio", ESP_LOG_WARN);
     esp_log_level_set("sdspi_transaction", ESP_LOG_WARN);
     ESP_LOGI(kTag, "ReinforcedExam 强化考试智能体 firmware %s booting", SHIFEN_FIRMWARE_VERSION);
+    sticky_power_log_wakeup_reason();
 
     // Must be installed before the first cJSON call (store init, HTTP tasks).
     init_cjson_allocator();
@@ -461,6 +492,7 @@ void shifen_app_start()
     }
 
     ESP_ERROR_CHECK(app_event_init());
+    init_optional("Buttons", sticky_buttons_init());
     s_tap_queue = xQueueCreate(kTapQueueLength, sizeof(TouchTap));
     if (s_tap_queue == nullptr) {
         ESP_LOGE(kTag, "cannot allocate tap queue");
@@ -492,6 +524,7 @@ void shifen_app_start()
     bool needs_render = true;
     bool standby_done = false;
     TickType_t last_render_tick = xTaskGetTickCount();
+    TickType_t last_activity_tick = last_render_tick;
     ESP_LOGI(kTag, "UI loop started");
 
     while (true) {
@@ -516,6 +549,7 @@ void shifen_app_start()
             needs_render = false;
             standby_done = false;
             last_render_tick = xTaskGetTickCount();
+            last_activity_tick = last_render_tick;
             // Loop immediately: the newest tap (if any) or a newly arrived
             // store state is handled against this fresh frame.
             continue;
@@ -523,6 +557,7 @@ void shifen_app_start()
 
         TouchTap tap = {};
         if (xQueueReceive(s_tap_queue, &tap, kIdlePoll) == pdTRUE) {
+            last_activity_tick = xTaskGetTickCount();
             if (s_state_dirty.exchange(false)) {
                 // The screen content changed since the tap was aimed. Reload
                 // and repaint first; keep only the newest tap for the new UI.
@@ -541,13 +576,26 @@ void shifen_app_start()
         // convenience; every action is also reachable by a >=56 px tap target.
         AppEvent event;
         int direction = 0;
+        bool refresh_requested = false;
         while (app_event_wait(event, 0)) {
             if (event == AppEvent::NextPage) {
                 direction = 1;
             } else if (event == AppEvent::PreviousPage) {
                 direction = -1;
+            } else if (event == AppEvent::RefreshPage) {
+                refresh_requested = true;
+            } else if (event == AppEvent::EnterDeepSleep) {
+                app_event_complete(event);
+                enter_deep_sleep(*canvas, "AI button long press");
             }
             app_event_complete(event);
+        }
+        if (direction != 0 || refresh_requested) {
+            last_activity_tick = xTaskGetTickCount();
+        }
+        if (refresh_requested) {
+            needs_render = true;
+            continue;
         }
         if (direction != 0 && switch_page_delta(direction)) {
             needs_render = true;
@@ -568,6 +616,16 @@ void shifen_app_start()
                          esp_err_to_name(standby_result));
             }
             standby_done = true;
+        }
+
+        // Keep the hotspot available indefinitely on USB power, but on battery
+        // an idle Sticky would otherwise leave its SoftAP and display polling
+        // running until the cell is flat. Any tap, physical button, paint
+        // caused by the HTTP API, or page change resets the timer.
+        if (external_power_present()) {
+            last_activity_tick = xTaskGetTickCount();
+        } else if ((xTaskGetTickCount() - last_activity_tick) >= kAutoSleepAfter) {
+            enter_deep_sleep(*canvas, "battery idle timeout");
         }
     }
 }

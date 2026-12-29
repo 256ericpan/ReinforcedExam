@@ -83,3 +83,7 @@ int ui_review_pages(size_t due_count);
 
 void ui_render(Canvas &canvas, const UiView &view, const UiState &state,
                std::vector<Hotzone> &hotzones);
+
+// Screen retained on the e-paper while the board is in deep sleep. It is
+// deliberately static: no hotzones, no radio and no touch polling.
+void ui_render_sleep(Canvas &canvas);

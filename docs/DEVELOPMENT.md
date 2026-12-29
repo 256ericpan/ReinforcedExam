@@ -47,6 +47,15 @@ flowchart LR
 
 中文点阵字体来自 Noto Sans SC（SIL OFL 1.1）：16 px Medium + 24 px Bold，GB2312 常用字和标点共 7,565 字形；字体缺失字符显示 `?`，不支持 emoji。字体生成器：`tools/gen_cjk_font.py`；许可：[`main/ui/fonts/OFL.txt`](../main/ui/fonts/OFL.txt)。
 
+### 省电与休眠状态机
+
+- 电池供电（`sticky_charger_read()` 报外部供电不存在）且连续 **2 分钟**没有触摸、按键或 HTTP 引起的数据刷新时，`shifen_app.cpp` 进入深度睡眠；
+- 进入前：`ui_render_sleep()` 画休眠页 → 灰度全刷 → `sticky_touch_stop()` → `sticky_display_sleep()` → `sticky_power_enter_deep_sleep()`；
+- `sticky_power_enter_deep_sleep()` 是官方底层，保留电源保持 / 锁定，设置 **AI 键（GPIO4）** 为 EXT1 低电平唤醒源；UP/DOWN 键仍用于翻页，但不作为唤醒源；
+- 唤醒后系统从 app_main 正常启动，从 `shifen` 分区恢复学习包、事件和状态，UI 从「今日」开始；
+- **USB / 外部供电时不自动休眠**，方便配网与调试；长按 AI 键约 2 秒仍可手动休眠；
+- 深度睡眠会停止 Wi-Fi、触摸轮询和屏幕刷新，电量保留由硬件电源保持电路决定。
+
 ## 4. SoftAP + HTTP 同步接口
 
 - 热点：`Shifen-Sticky-XXXX`（XXXX 为 STA MAC 末两字节大写十六进制）；
@@ -94,8 +103,8 @@ state 持久化 `packId`、`nextSeq`（从 1 开始，跨重启和 ack 单调）
 | 路径 | 职责 |
 | --- | --- |
 | `main/main.cpp` | `app_main()` → `shifen_app_run()` |
-| `main/shifen_app.cpp/.h` | 启动、恢复快照、触摸/滑动分发、渲染循环、cJSON PSRAM hooks |
-| `main/shifen_ui.cpp/.h` | 纯 480×800 渲染、布局、热区 |
+| `main/shifen_app.cpp/.h` | 启动、恢复快照、触摸/按键/滑动分发、渲染循环、自动休眠计时、cJSON PSRAM hooks |
+| `main/shifen_ui.cpp/.h` | 纯 480×800 渲染、布局、热区、休眠页 |
 | `main/ui/cjk_font.cpp/.h` + `cjk16.bin` / `cjk24.bin` | 嵌入点阵字体解析、UTF-8 解码、测量 / 换行 / 省略号、blit |
 | `main/study_pack.cpp/.h` | 有界 cJSON 学习包模型与校验 |
 | `main/sticky_store.cpp/.h` | `shifen` 分区 A/B 快照、CRC32、抑制表、事件、ack |
@@ -103,6 +112,8 @@ state 持久化 `packId`、`nextSeq`（从 1 开始，跨重启和 ack 单调）
 | `main/shifen_time.cpp/.h` | RTC / 构建时间 epoch-ms |
 | `main/devices/sticky_display.cpp/.h` | 显示初始化、480×800→面板旋转、Gray4 全刷、休眠 |
 | `main/devices/sticky_touch.cpp/.h` | GT911 轮询、竖屏坐标变换、tap 回调 |
+| `main/devices/sticky_buttons.cpp/.h` | 官方 UP / DOWN / AI 按钮驱动；AI 长按发出 `EnterDeepSleep` |
+| `main/devices/sticky_power.cpp/.h` | 官方深度睡眠入口与 AI 键 EXT1 唤醒 |
 | `partitions.csv`, `sdkconfig.defaults` | 分区表、32 MB flash、octal PSRAM、12 KiB main stack |
 | `test/host/*` | 主机端验证与 UI 预览（不编入固件） |
 | `components/*`, `main/devices/sticky_{rtc,sht40,charger}.cpp` | 官方板级 / 传感器 / 充电驱动，基本未改 |
@@ -133,14 +144,14 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 
 - `study_pack_test.exe`：30 checks，0 failures（学习包校验 / 边界 / 容忍回退）
 - `store_test.exe` `write → verify → corrupt → fallback`：44 + 18 + 2 + 9 = 73 checks，0 failures（A/B 槽、CRC、重启、单调 seq、同/新 packId、部分 ack、损坏回退）
-- `ui_preview.exe`：14 个 host 预览画面 + 热区检查（≥56 px 高且都在画面内），0 failures；输出在 `build-host/preview/`
+- `ui_preview.exe`：15 个 host 预览画面（含休眠页）+ 热区检查（≥56 px 高且都在画面内），0 failures；输出在 `build-host/preview/`
 
-真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-XXXX`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。后续品牌改名后的固件已在本机 `idf.py build` 通过（host 预览同步通过），等待 Sticky 重新连接串口后补烧录。
+真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-XXXX`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。后续品牌改名与省电改动已在本机 `idf.py build` 通过（host 预览同步通过），等待 Sticky 重新连接串口后补烧录并实测自动休眠 / 唤醒。
 
 ## 9. 已知边界与后续
 
 - 终端「计划」页是只读的；任务勾选回传（task events）未实现，记忆确认事件正常回传；
-- 没有深度睡眠 / 电源按键菜单；保留官方电源保持与充电使能；
+- 自动休眠（电池供电 2 分钟无操作）与 AI 键唤醒已实现并通过编译，但尚未在本轮真机上实测；没有屏上可调的超时 / 电源菜单；USB 供电时不自动休眠；
 - 同一 packId 内已确认题目不能重看，也没有“浏览全部 / 再测”；
 - 中文只覆盖 GB2312 + 额外标点，不支持 emoji；超出文本用省略号截断；
 - RTC 无效时 `deviceAt` / `lastSyncAt` 为近似时间；

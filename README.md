@@ -105,9 +105,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 - ✅ **480×800 竖屏 UI**：四页、热区 ≥56 px、点击 / 水平滑动切换
 - ✅ **真机闭环**：手机同步 → Sticky 做记忆确认 → 手机拉回并合并（「收到 1 条记录，采用 1 条」）；下一包题目从 7 变 6
 - ✅ **掉电安全**：pack / state 各自 A/B 槽 + CRC32；重启恢复，superseded 事件不丢
-- ✅ **Host 验证**：study pack 30 checks、store 73 checks、UI 14 个预览 0 failures
-- ⏳ 计划页仍是只读（任务勾选回传待做）；深度睡眠 / 电源键菜单未实现
-- ℹ️ 品牌改名后的固件已在本机编译通过；Sticky 的 COM30 重新接上后需补烧录
+- 🧪 **省电（编译通过，待真机复测）**：电池供电时无操作 2 分钟自动深睡、关闭热点；长按 AI 键约 2 秒可手动休眠；按 AI 键唤醒；接 USB 供电时不自动休眠
+- ✅ **Host 验证**：study pack 30 checks、store 73 checks、UI 15 个预览 0 failures
+- ⏳ 计划页仍是只读（任务勾选回传待做）；更深的终端设置菜单未实现
+- ℹ️ 品牌改名与省电固件已在本机编译通过；Sticky 的 COM30 重新接上后需补烧录并实测自动休眠
 
 ## 文档导航
 

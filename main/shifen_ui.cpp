@@ -744,3 +744,26 @@ void ui_render(Canvas &canvas, const UiView &view, const UiState &state,
     draw_error_in_top_bar(canvas, error);
     draw_tabs(canvas, state, hotzones);
 }
+
+void ui_render_sleep(Canvas &canvas)
+{
+    canvas.clear(GrayLevel::White);
+    canvas.fill_rect(0, 0, kScreenW, 44, GrayLevel::Black);
+    draw_text_line(canvas, kMargin, 14, f16(), GrayLevel::White,
+                   "ReinforcedExam 强化考试智能体", kContentW);
+
+    canvas.draw_line(kMargin, 184, kScreenW - kMargin - 1, 184, GrayLevel::DarkGray);
+    draw_text_centered(canvas, kMargin, 226, kContentW, f24(), GrayLevel::Black,
+                       "已进入省电休眠", kContentW);
+    draw_text_centered(canvas, kMargin, 294, kContentW, f24(), GrayLevel::Black,
+                       "按 AI 键唤醒", kContentW);
+    draw_text_centered(canvas, kMargin, 356, kContentW, f16(), GrayLevel::DarkGray,
+                       "电池供电时，无操作 2 分钟自动休眠", kContentW);
+    draw_text_centered(canvas, kMargin, 392, kContentW, f16(), GrayLevel::DarkGray,
+                       "学习包与记忆确认已保存在设备里", kContentW);
+    canvas.draw_line(kMargin, 470, kScreenW - kMargin - 1, 470, GrayLevel::DarkGray);
+    draw_text_centered(canvas, kMargin, 502, kContentW, f16(), GrayLevel::DarkGray,
+                       "长按 AI 键约 2 秒可手动休眠", kContentW);
+    draw_text_centered(canvas, kMargin, 540, kContentW, f16(), GrayLevel::DarkGray,
+                       "重新开机后，手机可以再次同步", kContentW);
+}

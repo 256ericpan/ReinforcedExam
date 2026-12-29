@@ -12,8 +12,10 @@ idf_component_register(
          # Shared official infrastructure needed by the app
          "app/app_event.cpp"
          "board/board.cpp"
+         "devices/sticky_buttons.cpp"
          "devices/sticky_charger.cpp"
          "devices/sticky_display.cpp"
+         "devices/sticky_power.cpp"
          "devices/sticky_sht40.cpp"
          "devices/sticky_rtc.cpp"
          "devices/sticky_touch.cpp"
@@ -28,6 +30,7 @@ idf_component_register(
          esp_hw_support
          esp_timer
          esp_psram
+         button
          esp_partition
          esp_http_server
          esp_wifi

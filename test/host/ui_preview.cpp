@@ -201,6 +201,11 @@ int main(int argc, char **argv)
     state.reviewView = 1;
     render("14-review-question-long", view, state);
 
+    ui_render_sleep(canvas);
+    write_ppm(canvas, out + "/15-sleep.ppm");
+    hotzones.clear();
+    check_hotzones("15-sleep", hotzones);
+
     std::printf("preview written to %s (%d failures)\n", out.c_str(), g_failures);
     return g_failures == 0 ? 0 : 1;
 }
