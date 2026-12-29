@@ -1,6 +1,6 @@
 # ReinforcedExam · User Guide (English)
 
-[简体中文](USER-GUIDE.zh-CN.md) · [Project README](../README.md) · [All screenshots](SCREENSHOTS.md) · [Development & architecture](DEVELOPMENT.md)
+[简体中文](USER-GUIDE.zh-CN.md) · [Project README](../README.md) · [Why it works](METHOD.en.md) · [All screenshots](SCREENSHOTS.md) · [Development & architecture](DEVELOPMENT.md)
 
 **ReinforcedExam** (“ReinforcedExam 强化考试智能体”) is a grade-9 study loop made of two parts:
 

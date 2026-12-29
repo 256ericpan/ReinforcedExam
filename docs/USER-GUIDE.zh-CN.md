@@ -1,6 +1,6 @@
 # ReinforcedExam 强化考试智能体 · 使用指南（中文）
 
-[English](USER-GUIDE.en.md) · [项目主页](../README.md) · [全部截图](SCREENSHOTS.md) · [开发与架构](DEVELOPMENT.md)
+[English](USER-GUIDE.en.md) · [项目主页](../README.md) · [为什么有效](METHOD.md) · [全部截图](SCREENSHOTS.md) · [开发与架构](DEVELOPMENT.md)
 
 **ReinforcedExam 强化考试智能体** 是一套“手机诊断 + 电子纸终端练习”的初三学习工具：
 
