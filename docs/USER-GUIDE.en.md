@@ -59,6 +59,7 @@
   - **待测 / untested**: not covered or not enough evidence — it does not mean “cannot do it”.
 - Tap **1 分钟自测** on a weak spot. A dialog opens immediately with a loading state while DeepSeek writes two short questions. Reveal the answers and mark **答对了，记一笔** or **还不会**; the node state updates.
 - The page also shows the biggest opportunity, today’s main action, 5–7-day training plan, weekly list and study record.
+- **One thing today** (minimum-action card): the app does not leave a tired student staring at a dashboard. It offers exactly one next step, in this order: an overdue 1-minute memory check → an unpassed weak knowledge node → the week’s main task. The button opens that check, self-test or task directly. When the step is done the card automatically moves to the next smallest useful thing, or says there is nothing left to add today.
 - Archive opens with **打开试卷详细分析** directly visible. It shows argumentative-reading and essay analysis, per-question notes, the training plan, linked issues and locally stored photos. Use **用新 prompt 重新分析** (essay / argumentation / basics / sprint presets or a custom prompt) or **删除这份档案**.
 
 ### Practice: issue bank + Ebbinghaus
