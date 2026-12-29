@@ -176,10 +176,10 @@ void draw_top_bar(Canvas &canvas, const UiView &view)
 {
     canvas.fill_rect(0, 0, kScreenW, 44, GrayLevel::Black);
     constexpr int kMaxBrandWidth = 250;
-    int brand_width = text_width(f16(), "进击的中学生AttackOfStudent");
+    int brand_width = text_width(f16(), "ReinforcedExam 强化考试智能体");
     if (brand_width > kMaxBrandWidth) brand_width = kMaxBrandWidth;
     draw_text_line(canvas, kMargin, 14, f16(), GrayLevel::White,
-                   "进击的中学生AttackOfStudent", brand_width);
+                   "ReinforcedExam 强化考试智能体", brand_width);
 
     std::string status;
     if (view.apWifi && view.apServer) {

@@ -1,4 +1,4 @@
-# Host-side checks for the 进击的中学生AttackOfStudent firmware logic (no ESP32 needed).
+# Host-side checks for the ReinforcedExam 强化考试智能体 firmware logic (no ESP32 needed).
 # Requires: gcc/g++ (MinGW), Python + Pillow, IDF v5.4 checkout for cJSON.
 # Usage:  powershell -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 $ErrorActionPreference = 'Continue'

@@ -9,7 +9,7 @@ esp_err_t sticky_touch_init();
 // retained; sticky_touch_init() resumes it if sleep preparation fails.
 esp_err_t sticky_touch_stop();
 
-// Optional tap hook for the 进击的中学生AttackOfStudent app. Called from the touch polling task when
+// Optional tap hook for the ReinforcedExam 强化考试智能体 app. Called from the touch polling task when
 // a touch is released without becoming a horizontal swipe; x/y are the
 // official display coordinates (800x480 logical UI). The callback must be
 // short and must not block (e.g. post to a queue).

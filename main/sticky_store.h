@@ -7,7 +7,7 @@
 
 #include "esp_err.h"
 
-// Durable state for 进击的中学生AttackOfStudent.  Everything lives on the dedicated "shifen"
+// Durable state for ReinforcedExam 强化考试智能体.  Everything lives on the dedicated "shifen"
 // data partition (0x80000 bytes):
 //
 //   pack  slot A / B : 0x1A000 each (32-byte header + <= 96 KiB pack JSON)

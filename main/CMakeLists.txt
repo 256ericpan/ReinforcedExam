@@ -1,6 +1,6 @@
 idf_component_register(
     SRCS
-         # 进击的中学生AttackOfStudent application
+         # ReinforcedExam 强化考试智能体 application
          "main.cpp"
          "shifen_app.cpp"
          "shifen_time.cpp"

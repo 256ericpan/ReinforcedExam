@@ -1,4 +1,4 @@
-# 进击的中学生AttackOfStudent — BUILD NOTES / 交付记录
+# ReinforcedExam 强化考试智能体 — BUILD NOTES / 交付记录
 
 - 日期：2026-12-28
 - 固件版本号：`1.0.0-shifen`（`GET /api/ping` 的 `firmware` 字段）
@@ -40,7 +40,7 @@ idf.py build              # exit 0
   `SPIRAM_MODE_OCT=y`、`SPIRAM_SPEED_80M=y`、`CONFIG_ESP_MAIN_TASK_STACK_SIZE=12288`、
   `FREERTOS_HZ=1000`、`GPIO_CTRL_FUNC_IN_IRAM=y`、`ESP_CONSOLE_SECONDARY_NONE=y`、
   `IDF_EXPERIMENTAL_FEATURES=y`。其余 PSRAM boot init / USE_MALLOC 等由 IDF 默认生成。
-- `main/CMakeLists.txt` 现在只编译 进击的中学生AttackOfStudent 需要的源码（见 README 的 source map），
+- `main/CMakeLists.txt` 现在只编译 ReinforcedExam 强化考试智能体 需要的源码（见 README 的 source map），
   不再链接旧 dashboard 的 pages/app 逻辑；旧源码留在原处作参考，未修改其内容
   （`sticky_touch.cpp/.h` 是唯一改动过的官方设备文件：仅增加可选 tap 回调）。
 - `main/REQUIRES` 显式包含 `esp_psram`、`esp_http_server`、`esp_wifi`、`esp_netif`、
@@ -173,7 +173,7 @@ offset/size 名均正确）。旧的 `singleapp_large` 布局已被替换；官�
   `xQueueOverwrite`。
 - `shifen_ui.cpp`：只读渲染 + 由渲染生成的 `Hotzone` 列表；tap 命中从后往前遍历
   （tab 最后注册），无状态副作用发生在渲染期。布局（800×480）：
-  - 顶部黑条 44px：左 24px “进击的中学生AttackOfStudent”，右 16px 状态（热点已开/未启动 + 待回传条数或已同步）
+  - 顶部黑条 44px：左 24px “ReinforcedExam 强化考试智能体”，右 16px 状态（热点已开/未启动 + 待回传条数或已同步）
   - 底部 tab：y=407..479，4×200×73，active 黑底白字
   - Today：标题 24px + 日期右对齐 16；headline 能 2 行放 24px 则 24，否则 16×2 行；
     divider；“最大提升机会”+24px 标题+why 16px×2 行；“今日主动作”+24px 标题（右
@@ -251,7 +251,7 @@ store 测试的 flash 仿真（`test/host/store_stubs.cpp`）按 NOR 特性只�
    - `shifen_app: painted page=0 reviewView=0 due=0 pending=0`
    - 触摸点按有 `sticky_touch: Tap: (x,y)` 日志；滑动有 `Swipe: ...` 日志。
    若显示 `display init failed` / `state: pack=0` 等可按日志定位。
-3. 屏幕首帧应为左上“进击的中学生AttackOfStudent”、黑色状态条（热点已开 · 等待同步）、空状态提示、
+3. 屏幕首帧应为左上“ReinforcedExam 强化考试智能体”、黑色状态条（热点已开 · 等待同步）、空状态提示、
    底部四 tab。底部“记录”页应显示真实 SSID 与 8 位密码。
 4. 手机连接热点后（或电脑连热点）：
    ```powershell
@@ -285,7 +285,7 @@ store 测试的 flash 仿真（`test/host/store_stubs.cpp`）按 NOR 特性只�
 source/requirements/embed 列表）、`main/devices/sticky_touch.cpp/.h`（仅新增
 `sticky_touch_set_tap_callback` 与 ≤28px 抬手 tap 分支）、根 `sdkconfig.defaults`
 （自定义分区表、主栈 12288）、根 `sdkconfig`（由 set-target 重新生成）、根
-`partitions.csv`（新增）、根 `README.md`（重写为进击的中学生AttackOfStudent说明；原官方 README 移到
+`partitions.csv`（新增）、根 `README.md`（重写为ReinforcedExam 强化考试智能体说明；原官方 README 移到
 `backup/official-dashboard-README*.md`）。`README-ZH.md` 也移入 `backup/`。
 
 新增（工具/测试/文档/日志）：`tools/gen_cjk_font.py`、`test/host/*`（sample_pack.json、

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate compact 1-bpp Chinese bitmap fonts for 进击的中学生AttackOfStudent (reTerminal Sticky).
+"""Generate compact 1-bpp Chinese bitmap fonts for ReinforcedExam 强化考试智能体 (reTerminal Sticky).
 
 Source font: Noto Sans SC (SIL Open Font License 1.1).  See
 main/ui/fonts/OFL.txt for the license shipped with the generated bitmaps.

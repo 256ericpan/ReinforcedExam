@@ -278,9 +278,9 @@ std::string build_root_html()
     html.reserve(1400);
     html += "<!doctype html><html lang=\"zh-CN\"><head><meta charset=\"utf-8\">";
     html += "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">";
-    html += "<title>进击的中学生AttackOfStudent Sticky</title></head><body style=\"font-family:system-ui,sans-serif;max-width:620px;margin:36px auto;padding:0 20px;line-height:1.7\">";
-    html += "<h1>进击的中学生AttackOfStudent · Sticky</h1>";
-    html += "<p>你已连上设备热点 <b>" + g_sync.ssid + "</b>。请回到手机上的「进击的中学生AttackOfStudent」单文件版，在「终端 → 与 Sticky 同步」点「与 Sticky 同步」。</p>";
+    html += "<title>ReinforcedExam 强化考试智能体 Sticky</title></head><body style=\"font-family:system-ui,sans-serif;max-width:620px;margin:36px auto;padding:0 20px;line-height:1.7\">";
+    html += "<h1>ReinforcedExam 强化考试智能体 · Sticky</h1>";
+    html += "<p>你已连上设备热点 <b>" + g_sync.ssid + "</b>。请回到手机上的「ReinforcedExam 强化考试智能体」单文件版，在「终端 → 与 Sticky 同步」点「与 Sticky 同步」。</p>";
     html += "<p>设备地址：<code>http://192.168.4.1</code></p>";
     html += "<h2>HTTP API</h2><ul>";
     html += "<li><code>GET /api/ping</code> — 设备状态</li>";

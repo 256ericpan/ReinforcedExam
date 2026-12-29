@@ -1,9 +1,9 @@
-# 进击的中学生AttackOfStudent · reTerminal Sticky V1.0 firmware
+# ReinforcedExam 强化考试智能体 · reTerminal Sticky V1.0 firmware
 
 **使用指南 / User guide:** [简体中文](docs/USER-GUIDE.zh-CN.md) · [English](docs/USER-GUIDE.en.md)
 
 ESP-IDF v5.4 firmware for the **Seeed reTerminal Sticky V1.0** that turns the
-device into the **进击的中学生AttackOfStudent** study assistant terminal: a **480×800 portrait** four-gray touch
+device into the **ReinforcedExam 强化考试智能体** study assistant terminal: a **480×800 portrait** four-gray touch
 dashboard, a self-hosted SoftAP + HTTP sync API, and durable study-pack /
 review-result storage in internal flash (no SD card required).
 
