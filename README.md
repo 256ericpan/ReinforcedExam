@@ -1,242 +1,112 @@
-# ReinforcedExam 强化考试智能体 · reTerminal Sticky V1.0 firmware
+<div align="center">
+  <img src="docs/assets/banner.svg" alt="ReinforcedExam 强化考试智能体" width="100%">
+</div>
 
-**使用指南 / User guide:** [简体中文](docs/USER-GUIDE.zh-CN.md) · [English](docs/USER-GUIDE.en.md)
+<h1 align="center">ReinforcedExam 强化考试智能体</h1>
 
-ESP-IDF v5.4 firmware for the **Seeed reTerminal Sticky V1.0** that turns the
-device into the **ReinforcedExam 强化考试智能体** study assistant terminal: a **480×800 portrait** four-gray touch
-dashboard, a self-hosted SoftAP + HTTP sync API, and durable study-pack /
-review-result storage in internal flash (no SD card required).
+<p align="center"><strong>从自己的试卷出发，用最小的精力拿回最值得的几分。</strong></p>
 
-- Firmware version: `1.0.0-shifen` (`GET /api/ping`)
-- Board: ESP32-S3, 32 MB flash, 8 MB octal PSRAM, 4-level gray e-paper
-- Build / preflight evidence, storage design, gaps: [BUILD-NOTES.md](BUILD-NOTES.md)
-- The official dashboard READMEs are kept in `backup/official-dashboard-README*.md`.
-  The old official sources remain in `main/app`, `main/pages` and
-  `main/devices` for reference but are not linked into this firmware.
+<p align="center">
+  <a href="docs/USER-GUIDE.zh-CN.md">中文使用指南</a> ·
+  <a href="docs/USER-GUIDE.en.md">English User Guide</a> ·
+  <a href="docs/SCREENSHOTS.md">全部截图</a> ·
+  <a href="docs/DEVELOPMENT.md">开发与架构</a>
+</p>
 
-## 功能截图 / Screenshots
+<p align="center">
+  <img src="https://img.shields.io/badge/ESP--IDF-v5.4-1f6e5b?style=flat-square" alt="ESP-IDF v5.4">
+  <img src="https://img.shields.io/badge/board-reTerminal%20Sticky%20V1.0-1f6e5b?style=flat-square" alt="reTerminal Sticky V1.0">
+  <img src="https://img.shields.io/badge/display-480x800%20Gray4-1f6e5b?style=flat-square" alt="480x800 Gray4">
+  <img src="https://img.shields.io/badge/firmware-1.0.0--shifen-1f6e5b?style=flat-square" alt="firmware 1.0.0-shifen">
+  <img src="https://img.shields.io/badge/host%20tests-PASS-ef895d?style=flat-square" alt="host tests pass">
+</p>
 
-点击任意缩略图打开原始 PNG。Click any thumbnail to open the full-resolution PNG.
-截图说明见[中文指南](docs/USER-GUIDE.zh-CN.md#1-功能截图) / [English guide](docs/USER-GUIDE.en.md#1-feature-screenshots).
+面向中学生的 **「试卷 → 诊断 → 最小行动 → 记忆确认」** 学习闭环。手机负责从自己的卷子里看见问题，reTerminal Sticky 电子纸终端负责每天只提醒当前最值得做的那一件小事；记忆结果回到手机，进入下一次复习。
 
-**手机端 · Phone workbook**
+## 为什么它更省力
 
-| 上传试卷 Upload | 拍卷与诊断 Capture | 复盘 Review |
-| --- | --- | --- |
-| <a href="docs/screenshots/phone-upload.png"><img src="docs/screenshots/phone-upload.png" width="120" alt="手机端上传界面"></a> | <a href="docs/screenshots/phone-capture.png"><img src="docs/screenshots/phone-capture.png" width="120" alt="手机端拍卷与诊断"></a> | <a href="docs/screenshots/phone-review.png"><img src="docs/screenshots/phone-review.png" width="120" alt="手机端复盘"></a> |
-| 练习 Practice | 终端同步 Terminal | 档案 Archive |
-| <a href="docs/screenshots/phone-practice.png"><img src="docs/screenshots/phone-practice.png" width="120" alt="手机端练习"></a> | <a href="docs/screenshots/phone-terminal.png"><img src="docs/screenshots/phone-terminal.png" width="120" alt="手机端终端同步"></a> | <a href="docs/screenshots/phone-archive.png"><img src="docs/screenshots/phone-archive.png" width="120" alt="手机端档案"></a> |
-| 备份 Backup | | |
-| <a href="docs/screenshots/phone-backup.png"><img src="docs/screenshots/phone-backup.png" width="120" alt="手机端备份"></a> | | |
+- **不用抄错题本。** 拍下原卷、答题卡或老师讲评（最多 12 张），DeepSeek 自动整理失分点、考点、错因和练法，再收进问题本。
+- **不用研究整页报告。** 复盘页顶部只展示「今天只做这一件」：到期记忆确认 → 未通过自测的弱项 → 主线任务，点一下就开始。
+- **不用一直在手机前。** 学习包和记忆确认同步到 480×800 竖屏电子纸，离线也能看题、想答案、做确认；下一次同步把结果带回手机。
+- **数据留在自己手里。** 手机 localStorage / IndexedDB 本地保存；Sticky 只用自带 SoftAP + HTTP 通信，不保存 API Key。
 
-**reTerminal Sticky 终端**
+```mermaid
+flowchart LR
+    A["自己的周测<br/>原卷 / 答题卡 / 讲评"] --> B["手机 · 周测本<br/>诊断 → 知识图谱 → 问题本"]
+    B -->|"最小行动"| C["今天只做这一件<br/>1 分钟记忆确认 / 自测 / 主线任务"]
+    C -->|"POST /api/pack"| D["Sticky · 电子纸<br/>今日 / 计划 / 记忆确认"]
+    D -->|"GET /api/results"| B
+    D --- E["内部 flash<br/>A/B 快照 · CRC32"]
+```
 
-| 今日 Today | 计划 Plan | 记忆确认题目 Review question |
-| --- | --- | --- |
-| <a href="docs/screenshots/terminal-today.png"><img src="docs/screenshots/terminal-today.png" width="120" alt="终端今日页"></a> | <a href="docs/screenshots/terminal-plan.png"><img src="docs/screenshots/terminal-plan.png" width="120" alt="终端计划页"></a> | <a href="docs/screenshots/terminal-review-question.png"><img src="docs/screenshots/terminal-review-question.png" width="120" alt="终端记忆确认题目"></a> |
-| 记忆确认答案 Review answer | 待确认列表 Due list | 记录 Records |
-| <a href="docs/screenshots/terminal-review-answer.png"><img src="docs/screenshots/terminal-review-answer.png" width="120" alt="终端记忆确认答案"></a> | <a href="docs/screenshots/terminal-review-list.png"><img src="docs/screenshots/terminal-review-list.png" width="120" alt="终端待确认列表"></a> | <a href="docs/screenshots/terminal-records.png"><img src="docs/screenshots/terminal-records.png" width="120" alt="终端记录页"></a> |
+## 界面预览
 
-## Build
+点击缩略图打开原图；也可以从[全部 13 张截图](docs/SCREENSHOTS.md)中浏览。
 
-ESP-IDF v5.4 is expected at `E:\Espressif\esp-idf-v5.4` with tools at
-`E:\Espressif\idf-tools` (any normal v5.4 installation works).
+| 手机 · 上传试卷 | 手机 · 复盘：今天只做这一件 |
+| --- | --- |
+| <a href="docs/screenshots/phone-upload.png"><img src="docs/screenshots/phone-upload.png" width="148" alt="手机端上传界面"></a> | <a href="docs/screenshots/phone-review.png"><img src="docs/screenshots/phone-review.png" width="148" alt="手机端复盘页"></a> |
+| **Sticky · 今日** | **Sticky · 记忆确认答案** |
+| <a href="docs/screenshots/terminal-today.png"><img src="docs/screenshots/terminal-today.png" width="148" alt="Sticky 今日页"></a> | <a href="docs/screenshots/terminal-review-answer.png"><img src="docs/screenshots/terminal-review-answer.png" width="148" alt="Sticky 记忆确认答案页"></a> |
+
+> 截图由真实 UI 代码和示例数据生成。手机上传图里的试卷为合成占位图，不包含真实考生信息。
+
+## 两端，各做一件事
+
+| 手机 · 周测本 | reTerminal Sticky · 学习终端 |
+| --- | --- |
+| **拍卷**：单张也能开始，最多 12 张；自动抽取分数、总分和科目（看不清的会标 AI 估分） | **今日**：标题、最大提升机会、今日主动作、待确认数 |
+| **复盘**：33 个考点三态图谱（确定会 / 不会 / 待测）、1 分钟自测、5–7 天训练计划 | **计划**：每页 3 张训练日卡；学习包来自手机 |
+| **练习**：自动收题、艾宾浩斯间隔、`记住了 / 有点模糊 / 忘了`、手动标记已解决 | **记忆确认**：每页 6 题；点开 → 看题 → 显示答案 → 评分 |
+| **档案**：原卷照片、详细报告、重新分析、删除；**备份**：JSON 导出 / 恢复 | **记录**：待回传、最近确认、热点名 / 密码 / 地址 |
+| **终端同步**：拉结果 → 校验合并 → ACK → 下发新学习包 | **离线**：数据落内部 flash，重启不丢；不保存密钥 |
+
+## 三步用起来
+
+1. **拍** — 用手机打开 `ReinforcedExam.html` 单文件版，在「拍卷」里选择原卷 / 答题卡，点「让 DeepSeek 看图诊断」。
+2. **做** — 进「复盘」，从顶部「今天只做这一件」开始；完成后卡片会自动换到下一件最小的事。
+3. **同步** — 手机 Wi-Fi 连接 `Shifen-Sticky-XXXX`（密码在终端「记录」页）→ 手机「终端」→「与 Sticky 同步」。同步后切回原 Wi-Fi。
+
+详细步骤、截图和 FAQ：[中文](docs/USER-GUIDE.zh-CN.md) · [English](docs/USER-GUIDE.en.md)。
+
+## 构建固件
+
+需要 ESP-IDF v5.4；普通 v5.4 环境即可。
 
 ```powershell
-cd E:\works\08-Random\shifen-sticky
-$env:IDF_PATH='E:\Espressif\esp-idf-v5.4'
-$env:IDF_TOOLS_PATH='E:\Espressif\idf-tools'
-. "$env:IDF_PATH\export.ps1"
-idf.py set-target esp32s3   # first setup / intentional target reset (rewrites sdkconfig)
+idf.py set-target esp32s3   # 首次配置；会重写 sdkconfig
 idf.py build
+idf.py -p PORT flash monitor   # PORT 填实际串口，例如 COM30
 ```
 
-Artifacts (default build directory `build/`):
-
-- App: `build\shifen_sticky_firmware.bin` (offset `0x10000`, partition `factory`, 4 MB)
-- Bootloader: `build\bootloader\bootloader.bin` (`0x0`)
-- Partition table: `build\partition_table\partition-table.bin` (`0x8000`)
-
-Flash (⚠️ this replaces the running firmware and rewrites the partition table;
-not executed while preparing this drop):
+主要产物：`build/shifen_sticky_firmware.bin`（factory 0x10000，4 MB）。`idf.py flash` 写 bootloader、分区表和 app，不擦除 `shifen` 数据分区。接口、分区、A/B 持久化、源码地图和本机验证步骤都在[开发与架构](docs/DEVELOPMENT.md)。
 
 ```powershell
-idf.py -p PORT flash monitor     # substitute the authorized serial port; Ctrl+] exits monitor
-```
-
-The new partition layout adds a 512 KiB `shifen` data partition at `0x410000`.
-`idf.py flash` writes the bootloader, partition table and app together. A
-factory image backup already exists at `backup\sticky-factory-2026-12-28.bin`.
-
-## What works (first usable version)
-
-### UI — 480×800 portrait, Gray4, touch
-
-Bottom tabs (120×68 px touch targets): **今日 / 计划 / 记忆确认 / 记录**.
-All actionable targets are at least 56 px high; taps are detected on GT911
-release and horizontal swipes (`sticky_touch`'s existing classifier) also
-switch tabs.
-
-The framebuffer is now a logical 480×800 portrait Canvas, rotated in software
-onto the panel's native 800×480 output; GT911 tap coordinates are transformed
-to the same portrait space. Plan shows 3 cards per page and the due-review
-list shows 6 issues per page to use the taller screen.
-
-- **今日** — exam title/date, headline, "最大提升机会" title + why, active main
-  task title/detail/minutes, pending issue count and unfinished task count.
-  Empty state tells the user to sync from the phone.
-- **计划** — paginated `trainingPlan` cards (day, title, detail, minutes,
-  check) two per page, plus a read-only task summary
-  (`任务 1/4 已完成 · 待办 3 项 · 待确认 6 题`).
-- **记忆确认** — paginated list of due issues not yet confirmed for the
-  current pack. Tap an issue → question → **显示答案** → answer + advice →
-  **记住了 / 有点模糊 / 忘了**. Each rating appends a `review` result event
-  and suppresses that issue for the same `packId`; after the last issue the
-  page says "现在没有待确认的记忆". Tapping the active 记忆确认 tab returns to
-  the list.
-- **记录** — pending result count, recent confirmations (title, rating,
-  relative device time), stored pack id, last sync time, and the phone-sync
-  box with **SSID, WPA2 password and `http://192.168.4.1`**.
-
-Chinese text uses embedded 1-bpp bitmap fonts generated from Noto Sans SC
-(SIL OFL 1.1): 16 px Medium and 24 px Bold, 7,565 glyphs (ASCII + full GB2312
-+ common punctuation/symbols). Missing glyphs fall back to `?`. Font generator:
-`tools/gen_cjk_font.py`; license: `main/ui/fonts/OFL.txt`; data:
-`main/ui/cjk16.bin`, `main/ui/cjk24.bin`.
-
-### SoftAP + HTTP at 192.168.4.1
-
-- SSID: `Shifen-Sticky-XXXX` (X = last two bytes of the Wi-Fi STA MAC, uppercase hex)
-- WPA2-PSK password: 8 random characters from a 56-char alphabet, generated once
-  and stored in NVS (`shifen/ap_pass`); shown on the 记录 page. It is not
-  written to logs. If NVS is unavailable a deterministic per-device fallback
-  is used in RAM only.
-- HTTP on port 80 with `Access-Control-Allow-Origin: *` on every handler
-  (including errors), `Cache-Control: no-store`, and `OPTIONS` → 204 with
-  `Access-Control-Allow-Headers: Content-Type`.
-
-| Method | Path | Result |
-|---|---|---|
-| GET | `/api/ping` | `{"ok":true,"device":"sticky","firmware":"1.0.0-shifen","packId":"…","lastSyncAt":1798450000000}` |
-| POST | `/api/pack` | validate + persist pack → `{"ok":true,"packId":"…"}` |
-| GET | `/api/pack` | stored pack JSON verbatim; `404 {"ok":false,"error":"no_pack…"}` when empty |
-| GET | `/api/results` | `{"packId":"…","events":[…],"lastSeq":N}` |
-| POST | `/api/results/ack` | body `{"uptoSeq":N}` → removes events with `seq <= N`, keeps later ones → `{"ok":true}` |
-| GET | `/` | tiny Chinese/ASCII connect-info + API index page |
-
-Review event format (exactly what the phone's `applyStickyEvents` expects):
-
-```json
-{"seq":1,"kind":"review","packId":"cycle-1-3","issueId":"issue-001",
- "baseRevision":"1:3:1798450000000","rating":"good","deviceAt":1798451000000}
-```
-
-Validation: `schemaVersion == 1`, non-empty `packId`, object `exam` with
-non-empty `title`, bounded array sizes (issues ≤ 64, tasks ≤ 32, plan ≤ 24…),
-unique issue ids, required issue `id`/`revision`, and 96 KiB body limit
-(413 with clear JSON error). Errors are `{"ok":false,"error":"…"}` with
-4xx/5xx status. Pack replacement: same `packId` keeps the per-pack suppression
-set and queued events; a new `packId` clears only the suppression set — old
-unacknowledged events are kept until acked. `lastSeq` is the highest sequence
-number ever allocated and does not rewind on ack or pack change.
-
-CORS preflight example (phone runs from `file://`, so `Origin: null`):
-
-```powershell
-curl.exe -i -X OPTIONS http://192.168.4.1/api/pack -H "Origin: null" -H "Access-Control-Request-Method: POST" -H "Access-Control-Request-Headers: content-type"
-curl.exe -s http://192.168.4.1/api/ping
-curl.exe -s -X POST http://192.168.4.1/api/pack -H "Content-Type: application/json" --data-binary "@test/host/sample_pack.json"
-curl.exe -s http://192.168.4.1/api/results
-curl.exe -s -X POST http://192.168.4.1/api/results/ack -H "Content-Type: application/json" -d "{\"uptoSeq\":1}"
-```
-
-### Persistence — dedicated `shifen` data partition
-
-A custom partition table (`partitions.csv`) replaces the baseline
-`singleapp_large` layout:
-
-| Name | Type/Subtype | Offset | Size |
-|---|---|---|---|
-| nvs | data/nvs | 0x9000 | 0x6000 |
-| phy_init | data/phy | 0xF000 | 0x1000 |
-| factory | app/factory | 0x10000 | 0x400000 (4 MB) |
-| shifen | data/0x40 | 0x410000 | 0x80000 (512 KiB) |
-
-Inside `shifen`: two pack slots of 0x1A000 bytes (payload ≤ 96 KiB) and two
-state slots of 0x10000 bytes (payload ≤ 60 KiB), each with a 32-byte header
-(magic, version, kind, length, CRC32, generation) stored **last**. Every update
-erases/writes the *inactive* slot, so the previous valid record survives a
-power cut mid-write; on boot the highest valid generation wins (if the newest
-slot is corrupt the other one is used). Pack and state are separate A/B pairs;
-if a pack write succeeded but the state write did not, the boot-time
-reconciliation resets only the per-pack suppression set, never the events.
-
-State holds `packId`, `nextSeq` (starts at 1, persisted across reboot and ack),
-`lastSyncAt`, `suppressed` issue ids, and pending event JSON. Limits: 256
-pending events, 256 suppression ids, 60 KiB state JSON; when the queue or state
-capacity is full the API returns an error and nothing is silently dropped.
-`deviceAt` / `lastSyncAt` are epoch-ms from the PCF8563 RTC when valid, otherwise
-from the firmware build timestamp (approximate, UTC). Scheduling remains on the
-phone; the device clock never drives Ebbinghaus dates.
-
-## Source map
-
-| File | Role |
-|---|---|
-| `main/main.cpp` | `app_main()` → `shifen_app_start()` |
-| `main/shifen_app.cpp/.h` | boot sequence, snapshot reload, tap/swipe dispatch, render→refresh loop, cJSON PSRAM hooks |
-| `main/shifen_ui.cpp/.h` | pure 800×480 rendering, layout, hotzones (generated on render) |
-| `main/ui/cjk_font.cpp/.h` | embedded font parser, UTF-8 decode, measure/wrap/ellipsis, bitmap blit |
-| `main/study_pack.cpp/.h` | bounded cJSON study-pack model + schema validation |
-| `main/sticky_store.cpp/.h` | `shifen` partition A/B snapshots, CRC32, suppression, events, ack |
-| `main/sync_server.cpp/.h` | NVS password, SoftAP, HTTP handlers, CORS, 413 handling |
-| `main/shifen_time.cpp/.h` | RTC/build-time epoch-ms helper |
-| `main/devices/sticky_touch.cpp/.h` | official GT911 polling + release tap callback (`sticky_touch_set_tap_callback`) |
-| `main/devices/sticky_display.cpp`, `sticky_sht40.cpp`, `sticky_rtc.cpp`, `sticky_charger.cpp`, `board/board.cpp` | unchanged official power/display/sensor/clock/charger code |
-| `partitions.csv`, `sdkconfig.defaults` | custom partition table, 32 MB flash, octal PSRAM, 12 KiB main stack |
-| `tools/gen_cjk_font.py` | reproducible OFL bitmap-font generator |
-| `test/host/*` | host tests, stubs and screenshot renderer (not compiled into firmware) |
-
-Official vendor components (`components/seeed_epaper`, `gt911`, …) were not
-modified. `sticky_touch` only gained the optional tap hook: a release whose
-movement is ≤ 28 px in both axes invokes the callback; the existing ≥ 120 px
-horizontal swipe path is unchanged and the app maps swipes to previous/next tab.
-Automatic SSD1677/SSD2677 detection, the display adapter and PSRAM config are
-intact. Touch input is posted from the polling task to a 1-slot queue (latest
-tap wins) — no refresh, flash or network work happens in the callback. One main
-task serializes render and full Gray4 refresh; network handlers only update the
-store and set an atomic dirty flag. Display standby is entered after 1 s idle.
-
-## Host-side verification (no ESP32 required)
-
-```powershell
+# 无需 ESP32 的 host 检查（MinGW g++ + ESP-IDF 的 cJSON）
 powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 ```
 
-- `study_pack_test.exe`: 30 checks, 0 failures (validation / bounds / fallbacks)
-- `store_test.exe` phases `write → verify → corrupt → fallback` in separate
-  processes over a simulated 512 KiB NOR flash: 44 + 18 + 2 + 9 = 73 checks,
-  0 failures (atomic slots, reboot, monotonic seq, same/new packId suppression,
-  partial ack, corrupt-newest-slot fallback)
-- `ui_preview.exe`: 14 host-rendered 800×480 screens with the real Canvas/CJK
-  code → `build-host/preview/*.ppm` (+ `.png` when Pillow is available);
-  every generated hotzone is ≥ 56 px high and inside the screen.
-  These are host layout checks, **not** evidence of panel output.
+## 当前状态
 
-## Not verified here / known gaps
+- ✅ **480×800 竖屏 UI**：四页、热区 ≥56 px、点击 / 水平滑动切换
+- ✅ **真机闭环**：手机同步 → Sticky 做记忆确认 → 手机拉回并合并（「收到 1 条记录，采用 1 条」）；下一包题目从 7 变 6
+- ✅ **掉电安全**：pack / state 各自 A/B 槽 + CRC32；重启恢复，superseded 事件不丢
+- ✅ **Host 验证**：study pack 30 checks、store 73 checks、UI 14 个预览 0 failures
+- ⏳ 计划页仍是只读（任务勾选回传待做）；深度睡眠 / 电源键菜单未实现
+- ℹ️ 品牌改名后的固件已在本机编译通过；Sticky 的 COM30 重新接上后需补烧录
 
-- **Nothing was flashed or booted on hardware** while preparing this drop (no
-  writes to COM30). Boot, panel detection, first paint, touch, SoftAP, CORS
-  from a real phone and reboot persistence still need the main agent's
-  on-device verification.
-- Task check-off (task result events) is deferred — the Plan page is read-only.
-- No deep sleep / power-button UI (board power hold and charger enable are kept).
-- Confirmed issues are not browsable again within the same pack; no "browse all"
-  mode. Pagination is 4 issues / 2 plan days per page.
-- Text is clipped with ellipsis when beyond layout limits; characters outside
-  GB2312 + the added punctuation/symbol set render as `?` (no emoji coverage).
-- `deviceAt`/`lastSyncAt` are approximate if the PCF8563 is absent/invalid.
-- If display init fails the firmware logs it and stays headless (HTTP still
-  starts); there is no retry UI. If SoftAP/HTTP setup fails the UI reports it
-  and remains usable offline.
-- Fixed AP channel 1, max 2 clients, no mDNS/STA mode.
+## 文档导航
+
+| 文档 | 内容 |
+| --- | --- |
+| [中文使用指南](docs/USER-GUIDE.zh-CN.md) | 适合学生 / 家长：逐步使用、截图、FAQ、限制 |
+| [English User Guide](docs/USER-GUIDE.en.md) | Same guide in English |
+| [功能截图](docs/SCREENSHOTS.md) | 手机端 7 张 + Sticky 6 张，点击小图看原图 |
+| [开发与架构](docs/DEVELOPMENT.md) | 数据流、HTTP API、分区与持久化、源码地图、构建 / 验证 |
+| [BUILD-NOTES.md](BUILD-NOTES.md) | 首次交付时的构建证据与历史记录 |
+
+## 许可与致谢
+
+- 硬件与部分板级驱动来自 Seeed reTerminal Sticky 的 OSHW 工程；`components/` 保留原组件的许可文件。
+- 中文字体基于 **Noto Sans SC**，SIL Open Font License 1.1；见 [`main/ui/fonts/OFL.txt`](main/ui/fonts/OFL.txt)。
+- 本仓库暂未声明项目级开源许可证；如果你要再分发，请先补上你选择的 LICENSE。

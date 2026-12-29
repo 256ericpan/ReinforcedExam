@@ -1,5 +1,7 @@
 # ReinforcedExam 强化考试智能体 — BUILD NOTES / 交付记录
 
+> **历史交付记录（首次可用版本）**：其中“尚未烧录”等早期状态已被后续真机验证与迭代更新。当前状态、构建步骤与已知边界请以 [README](README.md) 和 [开发与架构](docs/DEVELOPMENT.md) 为准。
+
 - 日期：2026-12-28
 - 固件版本号：`1.0.0-shifen`（`GET /api/ping` 的 `firmware` 字段）
 - 工程目录：`E:\works\08-Random\shifen-sticky`
