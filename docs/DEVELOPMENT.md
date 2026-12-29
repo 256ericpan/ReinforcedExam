@@ -147,12 +147,12 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 - `store_test.exe` `write → verify → corrupt → fallback`：44 + 18 + 2 + 9 = 73 checks，0 failures（A/B 槽、CRC、重启、单调 seq、同/新 packId、部分 ack、损坏回退）
 - `ui_preview.exe`：15 个 host 预览画面（含休眠页）+ 热区检查（≥56 px 高且都在画面内），0 failures；输出在 `build-host/preview/`
 
-真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-XXXX`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。后续品牌改名与省电改动已在本机 `idf.py build` 通过（host 预览同步通过），等待 Sticky 重新连接串口后补烧录并实测自动休眠 / 唤醒。
+真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-XXXX`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。品牌改名与省电固件已通过 COM30 烧录 `release/ReinforcedExam-1.0.0-full.bin`（完整镜像 at 0x0）：启动日志确认 8 MB PSRAM、SSD1677、GT911、SoftAP、原有学习包（8592 bytes）与 UI 首帧正常。自动休眠、USB 供电保持和 AI 键长按 / 唤醒尚待人工实际操作验证。
 
 ## 9. 已知边界与后续
 
 - 终端「计划」页是只读的；任务勾选回传（task events）未实现，记忆确认事件正常回传；
-- 自动休眠（电池供电 2 分钟无操作）与 AI 键唤醒已实现并通过编译，但尚未在本轮真机上实测；没有屏上可调的超时 / 电源菜单；USB 供电时不自动休眠；
+- 自动休眠（电池供电 2 分钟无操作）与 AI 键唤醒已实现、编译并烧录到真机，但断电 / 按键的完整操作链尚未人工复核；没有屏上可调的超时 / 电源菜单；USB 供电时不自动休眠；
 - 同一 packId 内已确认题目不能重看，也没有“浏览全部 / 再测”；
 - 中文只覆盖 GB2312 + 额外标点，不支持 emoji；超出文本用省略号截断；
 - RTC 无效时 `deviceAt` / `lastSyncAt` 为近似时间；
