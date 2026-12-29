@@ -116,6 +116,7 @@ state 持久化 `packId`、`nextSeq`（从 1 开始，跨重启和 ack 单调）
 | `main/devices/sticky_power.cpp/.h` | 官方深度睡眠入口与 AI 键 EXT1 唤醒 |
 | `partitions.csv`, `sdkconfig.defaults` | 分区表、32 MB flash、octal PSRAM、12 KiB main stack |
 | `test/host/*` | 主机端验证与 UI 预览（不编入固件） |
+| `docs/app/` | 手机 PWA 运行文件镜像；GitHub Pages 部署自 `main` 的 `/docs`，根 `docs/index.html` 跳转到 `app/phone.html` |
 | `components/*`, `main/devices/sticky_{rtc,sht40,charger}.cpp` | 官方板级 / 传感器 / 充电驱动，基本未改 |
 
 ## 7. 构建与烧录
