@@ -13,6 +13,11 @@
 
 ### 手机端 · 周测本
 
+**上传界面：拍一张 / 从相册选，最多 12 张，已选照片可单张移除**  
+（下图中的 3 张缩略图是用合成占位图模拟的示例照片，不是真实考生的试卷。）
+
+<img src="screenshots/phone-upload.png" width="320" alt="手机端上传界面：已选择 3 张示例照片">
+
 | 拍卷与诊断 | 复盘：知识图谱三态 | 练习：艾宾浩斯记忆确认 |
 | --- | --- | --- |
 | <img src="screenshots/phone-capture.png" width="260" alt="手机拍卷与诊断"> | <img src="screenshots/phone-review.png" width="260" alt="复盘页面"> | <img src="screenshots/phone-practice.png" width="260" alt="练习页面"> |

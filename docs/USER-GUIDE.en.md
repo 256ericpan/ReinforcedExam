@@ -13,6 +13,11 @@
 
 ### Phone workbook
 
+**Upload screen: take a photo or pick from the album, up to 12 photos, remove any photo individually**  
+(The three thumbnails below are synthetic paper placeholders, not a real student’s exam.)
+
+<img src="screenshots/phone-upload.png" width="320" alt="Phone upload screen with three selected synthetic sample photos">
+
 | Capture & diagnosis | Review: three-state knowledge graph | Practice: Ebbinghaus memory checks |
 | --- | --- | --- |
 | <img src="screenshots/phone-capture.png" width="260" alt="Phone capture and diagnosis"> | <img src="screenshots/phone-review.png" width="260" alt="Review page"> | <img src="screenshots/phone-practice.png" width="260" alt="Practice page"> |

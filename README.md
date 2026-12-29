@@ -15,6 +15,7 @@ review-result storage in internal flash (no SD card required).
   `main/devices` for reference but are not linked into this firmware.
 
 ![Portrait terminal preview](docs/screenshots/terminal-today.png)
+![Phone upload screen](docs/screenshots/phone-upload.png)
 
 More feature screenshots (phone workbook + terminal) are in the [Chinese guide](docs/USER-GUIDE.zh-CN.md#1-功能截图)
 and [English guide](docs/USER-GUIDE.en.md#1-feature-screenshots),
