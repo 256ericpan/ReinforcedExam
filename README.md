@@ -18,6 +18,7 @@
   <img src="https://img.shields.io/badge/board-reTerminal%20Sticky%20V1.0-1f6e5b?style=flat-square" alt="reTerminal Sticky V1.0">
   <img src="https://img.shields.io/badge/display-480x800%20Gray4-1f6e5b?style=flat-square" alt="480x800 Gray4">
   <img src="https://img.shields.io/badge/firmware-1.0.0--shifen-1f6e5b?style=flat-square" alt="firmware 1.0.0-shifen">
+  <img src="https://img.shields.io/badge/license-MIT-1f6e5b?style=flat-square" alt="MIT license">
   <img src="https://img.shields.io/badge/host%20tests-PASS-ef895d?style=flat-square" alt="host tests pass">
 </p>
 
@@ -107,6 +108,6 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 
 ## 许可与致谢
 
+- 本仓库的项目源码采用 [MIT License](LICENSE)。
 - 硬件与部分板级驱动来自 Seeed reTerminal Sticky 的 OSHW 工程；`components/` 保留原组件的许可文件。
 - 中文字体基于 **Noto Sans SC**，SIL Open Font License 1.1；见 [`main/ui/fonts/OFL.txt`](main/ui/fonts/OFL.txt)。
-- 本仓库暂未声明项目级开源许可证；如果你要再分发，请先补上你选择的 LICENSE。

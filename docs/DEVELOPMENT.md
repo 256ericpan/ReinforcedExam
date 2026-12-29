@@ -135,7 +135,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 - `store_test.exe` `write → verify → corrupt → fallback`：44 + 18 + 2 + 9 = 73 checks，0 failures（A/B 槽、CRC、重启、单调 seq、同/新 packId、部分 ack、损坏回退）
 - `ui_preview.exe`：14 个 host 预览画面 + 热区检查（≥56 px 高且都在画面内），0 failures；输出在 `build-host/preview/`
 
-真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-6DC0`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。后续品牌改名后的固件已在本机 `idf.py build` 通过（host 预览同步通过），等待 Sticky 重新连接串口后补烧录。
+真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-XXXX`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。后续品牌改名后的固件已在本机 `idf.py build` 通过（host 预览同步通过），等待 Sticky 重新连接串口后补烧录。
 
 ## 9. 已知边界与后续
 

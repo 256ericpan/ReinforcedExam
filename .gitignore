@@ -1,4 +1,4 @@
-﻿build/
+build/
 build-host/
 managed_components/
 sdkconfig
@@ -6,3 +6,4 @@ sdkconfig.old
 backup/*.bin
 backup/*.zip
 logs/
+release/*.bin
