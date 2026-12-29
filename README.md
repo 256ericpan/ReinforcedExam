@@ -7,6 +7,7 @@
 <p align="center"><strong>从自己的试卷出发，用最小的精力拿回最值得的几分。</strong></p>
 
 <p align="center">
+  <a href="https://256ericpan.github.io/ReinforcedExam/"><strong>▶ 在线使用手机 App</strong></a> ·
   <a href="docs/USER-GUIDE.zh-CN.md">中文使用指南</a> ·
   <a href="docs/USER-GUIDE.en.md">English User Guide</a> ·
   <a href="docs/METHOD.md">学习方法</a> ·
@@ -77,7 +78,7 @@ flowchart LR
 
 ## 三步用起来
 
-1. **拍** — 用手机打开 `ReinforcedExam.html` 单文件版，在「拍卷」里选择原卷 / 答题卡，点「让 DeepSeek 看图诊断」。
+1. **拍** — 手机打开[在线版 App](https://256ericpan.github.io/ReinforcedExam/)（可添加到主屏幕），或在无网络/单文件场景打开 `ReinforcedExam.html`；在「拍卷」里选择原卷 / 答题卡，点「让 DeepSeek 看图诊断」。
 2. **做** — 进「复盘」，从顶部「今天只做这一件」开始；完成后卡片会自动换到下一件最小的事。
 3. **同步** — 手机 Wi-Fi 连接 `Shifen-Sticky-XXXX`（密码在终端「记录」页）→ 手机「终端」→「与 Sticky 同步」。同步后切回原 Wi-Fi。
 
@@ -114,6 +115,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 
 | 文档 | 内容 |
 | --- | --- |
+| [在线手机 App](https://256ericpan.github.io/ReinforcedExam/) | GitHub Pages 上的可安装 PWA 入口；`docs/app/` 同步保存运行文件 |
 | [中文使用指南](docs/USER-GUIDE.zh-CN.md) | 适合学生 / 家长：逐步使用、截图、FAQ、限制 |
 | [English User Guide](docs/USER-GUIDE.en.md) | Same guide in English |
 | [学习方法](docs/METHOD.md) · [English summary](docs/METHOD.en.md) | 提取、间隔、反馈、刻意练习等依据；时间花在哪里；如何验证效果 |

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11261f">
+  <meta name="description" content="ReinforcedExam 强化考试智能体 · 手机管理端：DeepSeek 周测诊断、本地记忆、导出学习包。">
+  <title>管理端 · ReinforcedExam 强化考试智能体</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./src/styles.css">
+  <link rel="stylesheet" href="./src/admin.css">
+</head>
+<body class="admin-body">
+  <a class="skip-link" href="#admin-main">跳到主要内容</a>
+  <div class="app-shell admin-shell">
+    <header class="topbar admin-topbar">
+      <div class="brand" aria-label="ReinforcedExam 强化考试智能体，手机管理端">
+        <span class="brand-mark" aria-hidden="true">强</span>
+        <span class="brand-text">
+          <span class="brand-name">ReinforcedExam</span>
+          <span class="brand-tagline">手机 · 管理端</span>
+        </span>
+      </div>
+      <nav class="admin-links" aria-label="管理端导航">
+        <a href="./guide.html">使用说明</a>
+        <a href="./index.html">学生端</a>
+      </nav>
+    </header>
+
+    <main class="main" id="admin-main" tabindex="-1">
+      <header class="screen-head">
+        <p class="eyebrow">领航员之书 · 手机端</p>
+        <h1>管理端</h1>
+        <p class="screen-sub">你看路，我记账。把每次周测变成孩子下一周的冒险任务。</p>
+      </header>
+
+      <section class="admin-card memory-card" aria-labelledby="memory-title">
+        <div class="section-head admin-section-head">
+          <div>
+            <p class="eyebrow eyebrow-tight">本机存档</p>
+            <h2 id="memory-title">本地记忆</h2>
+          </div>
+          <span class="section-meta" id="last-updated"></span>
+        </div>
+        <div class="memory-stats" id="memory-stats"></div>
+        <div class="admin-button-row">
+          <button type="button" class="btn btn-primary" data-action="export-pack">导出学习包 .json</button>
+          <label class="btn btn-quiet file-btn">
+            导入学习包
+            <input id="import-pack" type="file" accept=".json,application/json" hidden>
+          </label>
+        </div>
+        <p class="admin-hint">记忆只存在这台手机浏览器里（localStorage）。导出学习包后，交给电脑中转写入 Ace-1S。</p>
+      </section>
+
+      <section class="admin-card" aria-labelledby="diagnose-title">
+        <div class="section-head admin-section-head">
+          <div>
+            <p class="eyebrow eyebrow-tight">本周主线</p>
+            <h2 id="diagnose-title">周测诊断</h2>
+          </div>
+          <span class="section-meta">DeepSeek</span>
+        </div>
+        <form id="diagnose-form" class="admin-form">
+          <div class="form-row two">
+            <div class="field">
+              <label for="test-name">周测名称</label>
+              <input id="test-name" name="testName" type="text" required maxlength="40" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="test-date">周测日期</label>
+              <input id="test-date" name="testDate" type="date" required>
+            </div>
+          </div>
+
+          <fieldset class="score-fieldset">
+            <legend>本次得分</legend>
+            <div class="score-entry">
+              <label for="politics-score">道法</label>
+              <input id="politics-score" name="politicsScore" type="number" required min="0" step="1" inputmode="numeric">
+              <span aria-hidden="true">/</span>
+              <input id="politics-full" name="politicsFull" type="number" required min="1" step="1" inputmode="numeric" aria-label="道法满分">
+              <span>分</span>
+            </div>
+            <div class="score-entry">
+              <label for="chinese-score">语文</label>
+              <input id="chinese-score" name="chineseScore" type="number" required min="0" step="1" inputmode="numeric">
+              <span aria-hidden="true">/</span>
+              <input id="chinese-full" name="chineseFull" type="number" required min="1" step="1" inputmode="numeric" aria-label="语文满分">
+              <span>分</span>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="exam-text">原卷：题目、设问（有参考答案更准）</label>
+            <textarea id="exam-text" name="examText" rows="6" required placeholder="把这次道法/语文卷的题干、设问、参考答案粘贴进来。可以只贴失分题。"></textarea>
+          </div>
+          <div class="field">
+            <label for="answer-text">孩子答题卡：作答、老师扣分、错题号</label>
+            <textarea id="answer-text" name="answerText" rows="6" required placeholder="例：道法第16(2)写了两条观点但没引材料，扣7分；语文第17题只写内容，扣4分。"></textarea>
+          </div>
+          <p class="admin-hint">首版先接收文字；照片请在手机相册里识别成文字后粘贴。写得越具体，诊断越准。</p>
+          <button type="submit" class="btn btn-primary btn-wide" id="diagnose-btn">让 DeepSeek 诊断并更新记忆</button>
+          <p class="form-status" id="ai-status" role="status" aria-live="polite"></p>
+        </form>
+        <div class="ai-result" id="ai-result" hidden></div>
+      </section>
+
+      <section class="admin-card" aria-labelledby="settings-title">
+        <div class="section-head admin-section-head">
+          <div>
+            <p class="eyebrow eyebrow-tight">你的令牌</p>
+            <h2 id="settings-title">DeepSeek 连接</h2>
+          </div>
+          <span class="section-meta">仅存本机</span>
+        </div>
+        <form id="settings-form" class="admin-form">
+          <div class="field">
+            <label for="api-key">DeepSeek API Key</label>
+            <input id="api-key" name="apiKey" type="password" required autocomplete="off" spellcheck="false" placeholder="sk-...">
+            <p class="field-hint" id="api-key-hint">不会写入项目文件，也不会发给我们。只保存在此浏览器，并直接请求 DeepSeek。</p>
+          </div>
+          <div class="form-row two">
+            <div class="field">
+              <label for="model">模型</label>
+          <input id="model" name="model" type="text" value="deepseek-flash" autocomplete="off">
+            </div>
+            <div class="field">
+              <label for="base-url">API Base URL</label>
+              <input id="base-url" name="baseUrl" type="url" value="https://api.deepseek.com" autocomplete="off" readonly aria-describedby="base-url-hint">
+              <p class="field-hint" id="base-url-hint">固定为 DeepSeek 官方地址，保护你的 Key 不被发到其他站点。</p>
+            </div>
+          </div>
+          <div class="admin-button-row">
+            <button type="submit" class="btn btn-primary">保存到本机</button>
+            <button type="button" class="btn btn-quiet" id="test-connection">测试连接</button>
+          </div>
+          <p class="form-status" id="settings-status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="admin-card usage-card" aria-labelledby="usage-title">
+        <div class="section-head admin-section-head">
+          <div>
+            <p class="eyebrow eyebrow-tight">三步上手</p>
+            <h2 id="usage-title">使用说明</h2>
+          </div>
+        </div>
+        <ol class="usage-steps">
+          <li><strong>接通令牌。</strong>在上面填入 DeepSeek API Key，保存到本机，点「测试连接」。</li>
+          <li><strong>粘贴周测。</strong>填写两科分数，粘贴原卷与孩子答题卡，点「让 DeepSeek 诊断」。</li>
+          <li><strong>导出学习包。</strong>点「导出学习包 .json」，让电脑中转写入 Ace-1S 用户端。</li>
+        </ol>
+        <a class="btn btn-soft btn-wide" href="./guide.html">打开完整使用说明</a>
+      </section>
+
+      <footer class="screen-foot">
+        <span>ReinforcedExam 强化考试智能体 · 管理端 · 本机记忆</span>
+        <a class="text-btn" href="./index.html">去用户端预览</a>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/admin.js"></script>
+</body>
+</html>

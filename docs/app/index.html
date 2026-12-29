@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3ecdd">
+  <meta name="description" content="ReinforcedExam 强化考试智能体 · 把每次周测变成下一次提分的循环。">
+  <title>当前进展 · ReinforcedExam 强化考试智能体</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="app-shell" id="app-shell">
+    <header class="topbar" id="topbar">
+      <div class="brand" aria-label="ReinforcedExam 强化考试智能体，一测一循环，冒险手册">
+        <span class="brand-mark" aria-hidden="true">强</span>
+        <span class="brand-text">
+          <span class="brand-name">ReinforcedExam</span>
+          <span class="brand-tagline">一测一循环 · 冒险手册</span>
+        </span>
+      </div>
+      <div class="xp-pill" id="xp-pill"></div>
+    </header>
+
+    <main class="main" id="main" tabindex="-1"></main>
+
+    <nav class="tabbar" aria-label="学习板块">
+      <button type="button" class="tab" data-tab="progress" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9.5L12 4l8 5.5V19a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1Z"/><path d="M9 20v-6h6v6"/></svg>
+        <span>当前进展</span>
+      </button>
+      <button type="button" class="tab" data-tab="tasks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="m8 12 2.7 2.7L16 9.2"/></svg>
+        <span>待办任务</span>
+      </button>
+      <button type="button" class="tab" data-tab="practice">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="4" width="12" height="16" rx="3"/><path d="M4 8v10a2 2 0 0 0 2 2"/><path d="M11 9h4M11 13h4"/></svg>
+        <span>随身练习</span>
+      </button>
+      <button type="button" class="tab" data-tab="focus">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7"/><path d="M12 9v4l2.5 1.7M9 3h6M12 3v3"/></svg>
+        <span>番茄时钟</span>
+      </button>
+    </nav>
+  </div>
+
+  <dialog id="reset-dialog" class="sheet" aria-labelledby="reset-title">
+    <div class="dialog-inner">
+      <span class="dialog-eyebrow">重新开始</span>
+      <h2 id="reset-title">重置演示数据？</h2>
+      <p class="dialog-copy">会清掉你在这台设备上的成长值、任务勾选和复习记录，回到最初的示例周测。</p>
+      <form method="dialog" class="dialog-actions">
+        <button type="submit" class="btn btn-quiet" value="cancel" autofocus>保留现状</button>
+        <button type="submit" class="btn btn-danger" value="confirm">重置</button>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog id="finish-dialog" class="sheet" aria-labelledby="finish-title" aria-describedby="finish-copy">
+    <div class="dialog-inner">
+      <span class="dialog-eyebrow">这一轮，收工</span>
+      <h2 id="finish-title">专注完成！</h2>
+      <p id="finish-copy" class="dialog-copy"></p>
+      <div class="finish-task" id="finish-task"></div>
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-primary" data-action="finish-task" id="finish-task-btn">完成任务，领成长值</button>
+        <button type="button" class="btn btn-quiet" data-action="finish-only">只记录专注</button>
+      </div>
+      <p class="dialog-note">选「只记录专注」不扣成长值；暂停、中断也不扣分。</p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

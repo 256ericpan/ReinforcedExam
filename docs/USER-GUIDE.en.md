@@ -40,7 +40,7 @@
 
 ## 2. Quick start
 
-1. **Open the phone app**: copy `ReinforcedExam 强化考试智能体.html` to the phone and open it in Chrome or another Chromium-based browser (`file://` single-file build is the simplest path). You can also run the companion `study-helper` local server and open `phone.html`.
+1. **Open the phone app**: visit the [ReinforcedExam web app](https://256ericpan.github.io/ReinforcedExam/) on the phone. Chrome and other install-capable browsers will show an install / add-to-home-screen option. For offline use, the `ReinforcedExam.html` single-file build is also available, and the companion `study-helper` local server can serve `phone.html`.
 2. **Connect the model**: go to **备份 (Backup) → 模型连接 (Model connection)**, enter your DeepSeek API key and model (default `deepseek-flash`), save and test. The key stays in this phone’s local storage; it is not put into backups or sent to Sticky.
 3. **Diagnose a paper**: open **拍卷 (Capture)**, take or pick photos of the question paper, answer sheet and teacher notes, then tap **让 DeepSeek 看图诊断，更新本周**. Open **看这份试卷的详细分析** for the report.
 4. **Review and practise**: **复盘 (Review)** shows the knowledge graph, weak spots, self-tests and the training plan. **练习 (Practice)** schedules memory checks. **档案 (Archive)** lets you reopen saved papers.

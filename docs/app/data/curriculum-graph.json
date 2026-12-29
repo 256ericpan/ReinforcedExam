@@ -1,0 +1,342 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-28",
+  "scope": "深圳初三道德与法治（开卷 50 分）与语文（120 分）周测、月考与中考复习",
+  "standards": [
+    "义务教育道德与法治课程标准（2022 年版）· 核心素养与内容主题",
+    "义务教育语文课程标准（2022 年版）· 学习任务群与学业质量",
+    "深圳初中学业水平考试要求（以学校当年通知为准）"
+  ],
+  "nodes": [
+    {
+      "id": "pol-material-evidence",
+      "subject": "politics",
+      "cluster": "答题规范",
+      "title": "材料题：观点—材料—结论",
+      "standard": "法治教育／国情教育：结合材料，运用学科观点分析问题",
+      "exams": ["材料分析题", "评析题", "建议题"],
+      "mistakes": ["只抄材料", "只写观点不引材料", "不分点", "结论不回扣问题"],
+      "prerequisites": []
+    },
+    {
+      "id": "pol-open-book-locate",
+      "subject": "politics",
+      "cluster": "答题规范",
+      "title": "开卷定位与教材术语",
+      "standard": "课程内容：运用所学知识解释社会现象、作出判断",
+      "exams": ["开卷选择题", "材料题", "术语填空"],
+      "mistakes": ["找不到教材位置", "用口语替代学科术语", "答点重复"],
+      "prerequisites": []
+    },
+    {
+      "id": "pol-law-rights",
+      "subject": "politics",
+      "cluster": "法治教育",
+      "title": "宪法与公民权利义务",
+      "standard": "法治教育：宪法地位、公民基本权利与义务",
+      "exams": ["选择题", "辨析题", "案例分析题"],
+      "mistakes": ["权利义务混淆", "只谈权利不谈义务", "宪法作用答不全"],
+      "prerequisites": ["pol-open-book-locate"]
+    },
+    {
+      "id": "pol-law-governance",
+      "subject": "politics",
+      "cluster": "法治教育",
+      "title": "依法治国与法治中国",
+      "standard": "法治教育：全面依法治国、法治国家与法治政府",
+      "exams": ["材料分析题", "选择题"],
+      "mistakes": ["把法治与法制混用", "没有结合具体案例", "主体错位"],
+      "prerequisites": ["pol-law-rights"]
+    },
+    {
+      "id": "pol-law-minor",
+      "subject": "politics",
+      "cluster": "法治教育",
+      "title": "未成年人保护与预防犯罪",
+      "standard": "生命安全与健康教育／法治教育：特殊保护与依法自律",
+      "exams": ["案例分析题", "选择判断题"],
+      "mistakes": ["把六大保护混在一起", "忘记自我保护方法", "只归因外部"],
+      "prerequisites": ["pol-law-rights"]
+    },
+    {
+      "id": "pol-state-system",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "国家制度与国家机构",
+      "standard": "国情教育：我国国家制度、国家机构与权力运行",
+      "exams": ["选择题", "填空题", "材料题"],
+      "mistakes": ["机关职权配对错", "人民代表大会制度表述不准", "主体权限混淆"],
+      "prerequisites": ["pol-open-book-locate"]
+    },
+    {
+      "id": "pol-democracy",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "全过程人民民主",
+      "standard": "国情教育：人民当家作主、全过程人民民主",
+      "exams": ["材料题", "选择题"],
+      "mistakes": ["民主形式与渠道对应错", "只写口号不联系材料"],
+      "prerequisites": ["pol-state-system"]
+    },
+    {
+      "id": "pol-economy",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "基本经济制度与共同富裕",
+      "standard": "国情教育：我国基本经济制度、共同富裕与高质量发展",
+      "exams": ["材料题", "选择题"],
+      "mistakes": ["公有制与非公有制比例混淆", "共同富裕等同同时富裕", "术语不完整"],
+      "prerequisites": ["pol-state-system"]
+    },
+    {
+      "id": "pol-innovation",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "创新驱动发展战略",
+      "standard": "国情教育：创新驱动、科技自立自强与人才培养",
+      "exams": ["材料题", "选择题", "建议题"],
+      "mistakes": ["只写创新重要性不写做法", "把教育科技人才分开答", "遗漏企业/国家主体"],
+      "prerequisites": ["pol-economy"]
+    },
+    {
+      "id": "pol-ecology",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "绿色发展与生态文明",
+      "standard": "国情教育：新发展理念、绿色发展、人与自然和谐共生",
+      "exams": ["材料题", "建议题", "选择题"],
+      "mistakes": ["环保建议没有主体", "把绿色发展与创新驱动混同", "缺少法治/制度角度"],
+      "prerequisites": ["pol-economy"]
+    },
+    {
+      "id": "pol-culture",
+      "subject": "politics",
+      "cluster": "中华优秀传统文化教育",
+      "title": "中华优秀传统文化与文化自信",
+      "standard": "中华优秀传统文化教育：文化认同、文化自信与创造性转化",
+      "exams": ["材料分析题", "选择题"],
+      "mistakes": ["只写意义不写做法", "文化自信答成文化复古", "名言与观点不对应"],
+      "prerequisites": ["pol-open-book-locate"]
+    },
+    {
+      "id": "pol-red",
+      "subject": "politics",
+      "cluster": "革命传统教育",
+      "title": "革命传统与民族精神",
+      "standard": "革命传统教育：民族精神、爱国主义与理想信念",
+      "exams": ["材料题", "选择题"],
+      "mistakes": ["人物与精神谱系对应错", "只抒情不写行动", "民族精神与时代精神混淆"],
+      "prerequisites": ["pol-culture"]
+    },
+    {
+      "id": "pol-responsibility",
+      "subject": "politics",
+      "cluster": "道德修养",
+      "title": "责任担当与亲社会行为",
+      "standard": "道德修养／责任意识：对自己、他人、社会和国家负责",
+      "exams": ["评析题", "建议题", "选择题"],
+      "mistakes": ["建议空泛", "缺少具体行动", "角色责任错位"],
+      "prerequisites": ["pol-open-book-locate"]
+    },
+    {
+      "id": "pol-security",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "总体国家安全观",
+      "standard": "国情教育：国家安全观、维护国家安全的义务",
+      "exams": ["选择题", "材料题"],
+      "mistakes": ["国家安全只写军事", "忘记公民义务", "总体国家安全观内容缺项"],
+      "prerequisites": ["pol-state-system"]
+    },
+    {
+      "id": "pol-global",
+      "subject": "politics",
+      "cluster": "国情教育",
+      "title": "全球视野与人类命运共同体",
+      "standard": "国情教育／国际视野：世界发展趋势与中国的责任担当",
+      "exams": ["材料题", "选择题"],
+      "mistakes": ["只写中国不顾国际", "国际组织名称记错", "机遇挑战不分点"],
+      "prerequisites": ["pol-red"]
+    },
+    {
+      "id": "pol-health-life",
+      "subject": "politics",
+      "cluster": "生命安全与健康教育",
+      "title": "生命安全、心理健康与成长",
+      "standard": "生命安全与健康教育：自尊自信、挫折、生命与网络素养",
+      "exams": ["情境题", "选择题", "建议题"],
+      "mistakes": ["建议缺少操作步骤", "把情绪调节与挫折应对混淆", "网络规则记不全"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-dictation",
+      "subject": "chinese",
+      "cluster": "积累与运用",
+      "title": "默写与名句理解",
+      "standard": "语言文字积累与梳理：背诵优秀诗文，在语境中正确运用",
+      "exams": ["古诗文默写", "名句情境填空"],
+      "mistakes": ["同音错字", "形近字写错", "上下句串位", "不理解情境"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-vocab",
+      "subject": "chinese",
+      "cluster": "积累与运用",
+      "title": "字音字形与词语运用",
+      "standard": "语言文字积累与梳理：字音、字形、词语与语境",
+      "exams": ["选择题", "填空题"],
+      "mistakes": ["形近字混淆", "多音字读错", "成语望文生义"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-language-use",
+      "subject": "chinese",
+      "cluster": "积累与运用",
+      "title": "病句、标点与得体表达",
+      "standard": "语言文字积累与梳理：规范运用语言文字，修改病句",
+      "exams": ["病句修改", "标点题", "口语交际"],
+      "mistakes": ["搭配不当没看出来", "两面对一面漏看", "否定词误用"],
+      "prerequisites": ["chi-vocab"]
+    },
+    {
+      "id": "chi-practical",
+      "subject": "chinese",
+      "cluster": "阅读与探究",
+      "title": "信息类文本：筛选、概括与比较",
+      "standard": "实用性阅读与交流／思辨性阅读与表达：提取与整合信息",
+      "exams": ["非连续性文本", "说明文阅读", "材料选择题"],
+      "mistakes": ["漏掉限定词", "选项偷换概念", "分点不完整", "照抄原句不概括"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-classical-word",
+      "subject": "chinese",
+      "cluster": "古诗文阅读",
+      "title": "文言实词与虚词",
+      "standard": "古诗文阅读：理解常见文言实词、虚词在语境中的意义",
+      "exams": ["实词解释", "虚词辨析", "选择题"],
+      "mistakes": ["只记课内义项", "通假字没看出", "词类活用漏译"],
+      "prerequisites": ["chi-vocab"]
+    },
+    {
+      "id": "chi-classical-sentence",
+      "subject": "chinese",
+      "cluster": "古诗文阅读",
+      "title": "文言断句与翻译",
+      "standard": "古诗文阅读：断句，将文言语句翻译成现代汉语",
+      "exams": ["断句题", "句子翻译题"],
+      "mistakes": ["关键实词漏译", "宾语前置没调整", "省略成分没补", "断句凭语感"],
+      "prerequisites": ["chi-classical-word"]
+    },
+    {
+      "id": "chi-classical-content",
+      "subject": "chinese",
+      "cluster": "古诗文阅读",
+      "title": "文言内容理解与人物概括",
+      "standard": "古诗文阅读：概括主要内容，理解作者态度与人物形象",
+      "exams": ["内容理解选择题", "简答题", "对比阅读"],
+      "mistakes": ["时间线混", "只译不概括", "人物品质答成事件"],
+      "prerequisites": ["chi-classical-sentence"]
+    },
+    {
+      "id": "chi-poetry",
+      "subject": "chinese",
+      "cluster": "古诗文阅读",
+      "title": "古诗意象、情感与赏析",
+      "standard": "古诗文阅读：体会诗歌意境，赏析表现手法与情感",
+      "exams": ["诗歌鉴赏选择题", "赏析简答题"],
+      "mistakes": ["意象罗列不分析", "只写感情没结合诗句", "手法术语错"],
+      "prerequisites": ["chi-classical-word"]
+    },
+    {
+      "id": "chi-structure",
+      "subject": "chinese",
+      "cluster": "现代文阅读",
+      "title": "句段作用与行文结构",
+      "standard": "文学阅读与创意表达：梳理文章思路，分析段落作用",
+      "exams": ["句段作用题", "行文线索题"],
+      "mistakes": ["只答内容漏结构", "不结合上下文", "作用套话没有文本依据"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-person",
+      "subject": "chinese",
+      "cluster": "现代文阅读",
+      "title": "人物形象分析",
+      "standard": "文学阅读与创意表达：通过情节、细节探究人物形象",
+      "exams": ["人物形象概括题", "人物描写赏析题"],
+      "mistakes": ["只贴标签不举情节", "混淆人物与作者", "漏得全面"],
+      "prerequisites": ["chi-structure"]
+    },
+    {
+      "id": "chi-theme",
+      "subject": "chinese",
+      "cluster": "现代文阅读",
+      "title": "主旨情感与意蕴探究",
+      "standard": "文学阅读与创意表达／思辨性阅读：理解作品主旨与作者情感",
+      "exams": ["主旨概括题", "探究题", "标题含义题"],
+      "mistakes": ["只写表层含义", "遗漏情感变化", "没有分点"],
+      "prerequisites": ["chi-person"]
+    },
+    {
+      "id": "chi-language",
+      "subject": "chinese",
+      "cluster": "现代文阅读",
+      "title": "词句赏析与表达效果",
+      "standard": "文学阅读与创意表达：品味语言，分析表达效果",
+      "exams": ["句子赏析题", "词语品味题"],
+      "mistakes": ["只翻译句子", "手法与效果不对应", "没有结合上下文"],
+      "prerequisites": ["chi-structure"]
+    },
+    {
+      "id": "chi-environment",
+      "subject": "chinese",
+      "cluster": "现代文阅读",
+      "title": "环境描写与情节作用",
+      "standard": "文学阅读与创意表达：分析环境描写、情节安排及作用",
+      "exams": ["环境描写作用题", "情节作用题", "开头结尾作用题"],
+      "mistakes": ["只答氛围", "忽略结构作用", "不联系人物与主题"],
+      "prerequisites": ["chi-structure"]
+    },
+    {
+      "id": "chi-book",
+      "subject": "chinese",
+      "cluster": "名著阅读",
+      "title": "名著阅读与主题思辨",
+      "standard": "整本书阅读：形成自己的阅读体验，探究作品主题",
+      "exams": ["名著阅读简答题", "名著选择题", "专题探究"],
+      "mistakes": ["人物情节张冠李戴", "只背梗概不整合作品", "忽略书名与作者"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-writing-topic",
+      "subject": "chinese",
+      "cluster": "写作",
+      "title": "作文审题、文体与立意",
+      "standard": "文学阅读与创意表达：写作要有真实情感和明确中心",
+      "exams": ["全命题作文", "半命题作文", "材料作文"],
+      "mistakes": ["偏题", "文体四不像", "立意空泛", "不扣题目关键词"],
+      "prerequisites": []
+    },
+    {
+      "id": "chi-writing-material",
+      "subject": "chinese",
+      "cluster": "写作",
+      "title": "选材、细节与真情实感",
+      "standard": "文学阅读与创意表达：选择真实材料，写人记事具体",
+      "exams": ["记叙文写作", "片段描写"],
+      "mistakes": ["选材撞车", "只有概述没有细节", "记流水账", "情感不真实"],
+      "prerequisites": ["chi-writing-topic"]
+    },
+    {
+      "id": "chi-writing-struct",
+      "subject": "chinese",
+      "cluster": "写作",
+      "title": "结构、语言与点题",
+      "standard": "文学阅读与创意表达：合理安排结构，语言通顺有表现力",
+      "exams": ["作文", "开头结尾", "过渡段"],
+      "mistakes": ["首尾不照应", "段落失衡", "缺少点题句", "详略不当"],
+      "prerequisites": ["chi-writing-material"]
+    }
+  ]
+}

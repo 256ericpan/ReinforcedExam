@@ -1,0 +1,75 @@
+{
+  "schema": 1,
+  "description": "每周道法时政关键词包。在 packs 中加入新一期（publishedOn 为发布日，通常周一），应用会自动选择 <= 今天的最新一期并生成随身练习卡。",
+  "packs": [
+    {
+      "id": "2026-12-28",
+      "label": "本周时政 · 12.21—12.27",
+      "period": "12.21—12.27",
+      "publishedOn": "2026-12-28",
+      "updatedOn": "2026-12-28",
+      "keywords": [
+        {
+          "id": "central-economic-work-conference",
+          "term": "中央经济工作会议",
+          "summary": "12月9—10日在北京举行，总结2026年经济工作、部署2027年经济工作；提出加力稳就业、稳企业、稳市场、稳预期，推动高质量发展。",
+          "links": ["高质量发展", "以人民为中心", "新发展理念"],
+          "question": "中央经济工作会议提出的“四稳”是什么？",
+          "answer": "稳就业、稳企业、稳市场、稳预期。",
+          "source": {
+            "label": "中国政府网 · 2026-12-12",
+            "url": "https://www.gov.cn/yaowen/liebiao/202612/content_7088528.htm"
+          }
+        },
+        {
+          "id": "central-rural-work-conference",
+          "term": "中央农村工作会议",
+          "summary": "12月17—18日在北京召开，部署2027年“三农”工作，强调持续筑牢农业农村发展基础，扎实推进乡村全面振兴。",
+          "links": ["乡村振兴", "农业强国", "粮食安全"],
+          "question": "中央农村工作会议强调，要锚定建设什么样的目标？",
+          "answer": "农业强国。",
+          "source": {
+            "label": "人民日报 · 2026-12-19",
+            "url": "http://paper.people.com.cn/rmrb/pc/content/202612/19/content_30197804.html"
+          }
+        },
+        {
+          "id": "hainan-free-trade-port",
+          "term": "海南自由贸易港",
+          "summary": "海南自由贸易港建设进入全岛封关运作新阶段，聚焦制度型开放、新质生产力和新发展格局，加快吸引全球优质要素集聚。",
+          "links": ["对外开放", "制度型开放", "新发展格局"],
+          "question": "海南自由贸易港建设，体现了我国坚持哪一项基本国策？",
+          "answer": "对外开放。",
+          "source": {
+            "label": "中国网 · 2026-12-21",
+            "url": "http://cn.chinagate.cn/news/2026-12/21/content_118822212.shtml"
+          }
+        },
+        {
+          "id": "macao-handover-27",
+          "term": "澳门回归祖国27周年",
+          "summary": "12月20日，澳门特别行政区政府举行升旗仪式和招待酒会，庆祝澳门回归祖国27周年。",
+          "links": ["一国两制", "祖国统一", "民族复兴"],
+          "question": "澳门回归祖国27周年，说明“一国两制”具有怎样的生命力？",
+          "answer": "“一国两制”是中国特色社会主义的伟大创举，是澳门繁荣稳定的根本保障，具有强大生命力。",
+          "source": {
+            "label": "人民网 · 2026-12-21",
+            "url": "http://gba.people.cn/n1/2026/1221/c42272-40855041.html"
+          }
+        },
+        {
+          "id": "nanjing-memorial-day",
+          "term": "南京大屠杀死难者国家公祭日",
+          "summary": "12月13日，中共中央、国务院在南京举行2026年南京大屠杀死难者国家公祭仪式。",
+          "links": ["民族精神", "珍爱和平", "铭记历史"],
+          "question": "举行南京大屠杀死难者国家公祭仪式，是为了铭记历史、缅怀先烈、珍爱和平、______。",
+          "answer": "开创未来。",
+          "source": {
+            "label": "新华社 · 2026-12-13",
+            "url": "https://app.xinhuanet.com/news/article.html?articleId=20261213811ba9c3493b4e8383560509f383579b"
+          }
+        }
+      ]
+    }
+  ]
+}

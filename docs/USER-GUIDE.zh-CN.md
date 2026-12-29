@@ -40,7 +40,7 @@
 
 ## 2. 快速上手
 
-1. **打开手机端**：把 `ReinforcedExam 强化考试智能体.html` 放到手机，用 Chrome / 华为浏览器等打开（`file://` 单文件版最简单）。也可以在电脑启动 `study-helper` 的本地服务，在手机浏览器访问 `phone.html`。
+1. **打开手机端**：手机访问 [ReinforcedExam 在线版](https://256ericpan.github.io/ReinforcedExam/)。Chrome 等支持安装的浏览器会出现「安装到手机 / 添加到主屏幕」入口。也可以离线使用 `ReinforcedExam.html` 单文件版，或在电脑启动 `study-helper` 本地服务访问 `phone.html`。
 2. **配置模型**：进入底部「备份」→「模型连接」，填 DeepSeek API Key 和模型（默认 `deepseek-flash`）→ 保存 → 测试连接。Key 只保存在这台手机，不进备份、不发到 Sticky。
 3. **拍卷诊断**：进入「拍卷」→「拍一张」或「从相册选」原卷、答题卡、老师讲评 → 点「让 DeepSeek 看图诊断，更新本周」。看完结果后点「看这份试卷的详细分析」查看报告。
 4. **复盘和练习**：进入「复盘」看知识图谱、失分热区和训练计划；进入「练习」确认记忆；进入「档案」可以打开已录入的试卷。
