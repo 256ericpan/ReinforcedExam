@@ -14,12 +14,28 @@ review-result storage in internal flash (no SD card required).
   The old official sources remain in `main/app`, `main/pages` and
   `main/devices` for reference but are not linked into this firmware.
 
-![Portrait terminal preview](docs/screenshots/terminal-today.png)
-![Phone upload screen](docs/screenshots/phone-upload.png)
+## 功能截图 / Screenshots
 
-More feature screenshots (phone workbook + terminal) are in the [Chinese guide](docs/USER-GUIDE.zh-CN.md#1-功能截图)
-and [English guide](docs/USER-GUIDE.en.md#1-feature-screenshots),
-or browse [`docs/screenshots/`](docs/screenshots/).
+点击任意缩略图打开原始 PNG。Click any thumbnail to open the full-resolution PNG.
+截图说明见[中文指南](docs/USER-GUIDE.zh-CN.md#1-功能截图) / [English guide](docs/USER-GUIDE.en.md#1-feature-screenshots).
+
+**手机端 · Phone workbook**
+
+| 上传试卷 Upload | 拍卷与诊断 Capture | 复盘 Review |
+| --- | --- | --- |
+| <a href="docs/screenshots/phone-upload.png"><img src="docs/screenshots/phone-upload.png" width="120" alt="手机端上传界面"></a> | <a href="docs/screenshots/phone-capture.png"><img src="docs/screenshots/phone-capture.png" width="120" alt="手机端拍卷与诊断"></a> | <a href="docs/screenshots/phone-review.png"><img src="docs/screenshots/phone-review.png" width="120" alt="手机端复盘"></a> |
+| 练习 Practice | 终端同步 Terminal | 档案 Archive |
+| <a href="docs/screenshots/phone-practice.png"><img src="docs/screenshots/phone-practice.png" width="120" alt="手机端练习"></a> | <a href="docs/screenshots/phone-terminal.png"><img src="docs/screenshots/phone-terminal.png" width="120" alt="手机端终端同步"></a> | <a href="docs/screenshots/phone-archive.png"><img src="docs/screenshots/phone-archive.png" width="120" alt="手机端档案"></a> |
+| 备份 Backup | | |
+| <a href="docs/screenshots/phone-backup.png"><img src="docs/screenshots/phone-backup.png" width="120" alt="手机端备份"></a> | | |
+
+**reTerminal Sticky 终端**
+
+| 今日 Today | 计划 Plan | 记忆确认题目 Review question |
+| --- | --- | --- |
+| <a href="docs/screenshots/terminal-today.png"><img src="docs/screenshots/terminal-today.png" width="120" alt="终端今日页"></a> | <a href="docs/screenshots/terminal-plan.png"><img src="docs/screenshots/terminal-plan.png" width="120" alt="终端计划页"></a> | <a href="docs/screenshots/terminal-review-question.png"><img src="docs/screenshots/terminal-review-question.png" width="120" alt="终端记忆确认题目"></a> |
+| 记忆确认答案 Review answer | 待确认列表 Due list | 记录 Records |
+| <a href="docs/screenshots/terminal-review-answer.png"><img src="docs/screenshots/terminal-review-answer.png" width="120" alt="终端记忆确认答案"></a> | <a href="docs/screenshots/terminal-review-list.png"><img src="docs/screenshots/terminal-review-list.png" width="120" alt="终端待确认列表"></a> | <a href="docs/screenshots/terminal-records.png"><img src="docs/screenshots/terminal-records.png" width="120" alt="终端记录页"></a> |
 
 ## Build
 

@@ -11,30 +11,32 @@
 
 ## 1. Feature screenshots
 
+> Click any thumbnail to open the full image. Seven phone screenshots and six Sticky terminal screenshots.
+
 ### Phone workbook
 
 **Upload screen: take a photo or pick from the album, up to 12 photos, remove any photo individually**  
 (The three thumbnails below are synthetic paper placeholders, not a real student’s exam.)
 
-<img src="screenshots/phone-upload.png" width="320" alt="Phone upload screen with three selected synthetic sample photos">
+<a href="screenshots/phone-upload.png"><img src="screenshots/phone-upload.png" width="150" alt="Phone upload screen with three selected synthetic sample photos"></a>
 
 | Capture & diagnosis | Review: three-state knowledge graph | Practice: Ebbinghaus memory checks |
 | --- | --- | --- |
-| <img src="screenshots/phone-capture.png" width="260" alt="Phone capture and diagnosis"> | <img src="screenshots/phone-review.png" width="260" alt="Review page"> | <img src="screenshots/phone-practice.png" width="260" alt="Practice page"> |
+| <a href="screenshots/phone-capture.png"><img src="screenshots/phone-capture.png" width="120" alt="Phone capture and diagnosis"></a> | <a href="screenshots/phone-review.png"><img src="screenshots/phone-review.png" width="120" alt="Review page"></a> | <a href="screenshots/phone-practice.png"><img src="screenshots/phone-practice.png" width="120" alt="Practice page"></a> |
 
 | Terminal: Sticky sync | Archive | Backup and model connection |
 | --- | --- | --- |
-| <img src="screenshots/phone-terminal.png" width="260" alt="Terminal sync card"> | <img src="screenshots/phone-archive.png" width="260" alt="Archive list"> | <img src="screenshots/phone-backup.png" width="260" alt="Backup page"> |
+| <a href="screenshots/phone-terminal.png"><img src="screenshots/phone-terminal.png" width="120" alt="Terminal sync card"></a> | <a href="screenshots/phone-archive.png"><img src="screenshots/phone-archive.png" width="120" alt="Archive list"></a> | <a href="screenshots/phone-backup.png"><img src="screenshots/phone-backup.png" width="120" alt="Backup page"></a> |
 
 ### reTerminal Sticky terminal
 
 | Today | Plan | Memory check · question |
 | --- | --- | --- |
-| <img src="screenshots/terminal-today.png" width="230" alt="Terminal Today page"> | <img src="screenshots/terminal-plan.png" width="230" alt="Terminal Plan page"> | <img src="screenshots/terminal-review-question.png" width="230" alt="Terminal review question"> |
+| <a href="screenshots/terminal-today.png"><img src="screenshots/terminal-today.png" width="120" alt="Terminal Today page"></a> | <a href="screenshots/terminal-plan.png"><img src="screenshots/terminal-plan.png" width="120" alt="Terminal Plan page"></a> | <a href="screenshots/terminal-review-question.png"><img src="screenshots/terminal-review-question.png" width="120" alt="Terminal review question"></a> |
 
 | Memory check · answer & rating | Due list | Records and hotspot details |
 | --- | --- | --- |
-| <img src="screenshots/terminal-review-answer.png" width="230" alt="Terminal review answer"> | <img src="screenshots/terminal-review-list.png" width="230" alt="Terminal due list"> | <img src="screenshots/terminal-records.png" width="230" alt="Terminal Records page"> |
+| <a href="screenshots/terminal-review-answer.png"><img src="screenshots/terminal-review-answer.png" width="120" alt="Terminal review answer"></a> | <a href="screenshots/terminal-review-list.png"><img src="screenshots/terminal-review-list.png" width="120" alt="Terminal due list"></a> | <a href="screenshots/terminal-records.png"><img src="screenshots/terminal-records.png" width="120" alt="Terminal Records page"></a> |
 
 ## 2. Quick start
 

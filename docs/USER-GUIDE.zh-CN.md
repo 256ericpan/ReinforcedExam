@@ -11,30 +11,32 @@
 
 ## 1. 功能截图
 
+> 以下缩略图可点击打开原图。手机端 7 张，Sticky 终端 6 张。
+
 ### 手机端 · 周测本
 
 **上传界面：拍一张 / 从相册选，最多 12 张，已选照片可单张移除**  
 （下图中的 3 张缩略图是用合成占位图模拟的示例照片，不是真实考生的试卷。）
 
-<img src="screenshots/phone-upload.png" width="320" alt="手机端上传界面：已选择 3 张示例照片">
+<a href="screenshots/phone-upload.png"><img src="screenshots/phone-upload.png" width="150" alt="手机端上传界面：已选择 3 张示例照片"></a>
 
 | 拍卷与诊断 | 复盘：知识图谱三态 | 练习：艾宾浩斯记忆确认 |
 | --- | --- | --- |
-| <img src="screenshots/phone-capture.png" width="260" alt="手机拍卷与诊断"> | <img src="screenshots/phone-review.png" width="260" alt="复盘页面"> | <img src="screenshots/phone-practice.png" width="260" alt="练习页面"> |
+| <a href="screenshots/phone-capture.png"><img src="screenshots/phone-capture.png" width="120" alt="手机拍卷与诊断"></a> | <a href="screenshots/phone-review.png"><img src="screenshots/phone-review.png" width="120" alt="复盘页面"></a> | <a href="screenshots/phone-practice.png"><img src="screenshots/phone-practice.png" width="120" alt="练习页面"></a> |
 
 | 终端：与 Sticky 同步 | 档案 | 备份与模型连接 |
 | --- | --- | --- |
-| <img src="screenshots/phone-terminal.png" width="260" alt="终端同步卡"> | <img src="screenshots/phone-archive.png" width="260" alt="档案列表"> | <img src="screenshots/phone-backup.png" width="260" alt="备份页面"> |
+| <a href="screenshots/phone-terminal.png"><img src="screenshots/phone-terminal.png" width="120" alt="终端同步卡"></a> | <a href="screenshots/phone-archive.png"><img src="screenshots/phone-archive.png" width="120" alt="档案列表"></a> | <a href="screenshots/phone-backup.png"><img src="screenshots/phone-backup.png" width="120" alt="备份页面"></a> |
 
 ### reTerminal Sticky · 电子纸终端
 
 | 今日 | 计划 | 记忆确认 · 题目 |
 | --- | --- | --- |
-| <img src="screenshots/terminal-today.png" width="230" alt="终端今日页"> | <img src="screenshots/terminal-plan.png" width="230" alt="终端计划页"> | <img src="screenshots/terminal-review-question.png" width="230" alt="终端记忆确认题目"> |
+| <a href="screenshots/terminal-today.png"><img src="screenshots/terminal-today.png" width="120" alt="终端今日页"></a> | <a href="screenshots/terminal-plan.png"><img src="screenshots/terminal-plan.png" width="120" alt="终端计划页"></a> | <a href="screenshots/terminal-review-question.png"><img src="screenshots/terminal-review-question.png" width="120" alt="终端记忆确认题目"></a> |
 
 | 记忆确认 · 答案与评价 | 待确认列表 | 记录与热点连接信息 |
 | --- | --- | --- |
-| <img src="screenshots/terminal-review-answer.png" width="230" alt="终端记忆确认答案"> | <img src="screenshots/terminal-review-list.png" width="230" alt="终端待确认列表"> | <img src="screenshots/terminal-records.png" width="230" alt="终端记录页"> |
+| <a href="screenshots/terminal-review-answer.png"><img src="screenshots/terminal-review-answer.png" width="120" alt="终端记忆确认答案"></a> | <a href="screenshots/terminal-review-list.png"><img src="screenshots/terminal-review-list.png" width="120" alt="终端待确认列表"></a> | <a href="screenshots/terminal-records.png"><img src="screenshots/terminal-records.png" width="120" alt="终端记录页"></a> |
 
 ## 2. 快速上手
 
