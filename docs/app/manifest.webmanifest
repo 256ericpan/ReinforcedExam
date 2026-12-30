@@ -1,16 +1,16 @@
 {
   "id": "./phone.html",
-  "name": "ReinforcedExam 强化考试智能体 · 周测本",
+  "name": "ReinforcedExam 强化考试智能体 · 热血应援团周测本",
   "short_name": "ReinforcedExam",
-  "description": "手机拍试卷、DeepSeek 看图诊断、课标知识图谱与本地学习记录。",
+  "description": "拍下战报，AI 军师看穿失分弱点，用最小行动和记忆应援一路逆袭！",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./phone.html?source=pwa",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#efe8d9",
-  "theme_color": "#11261f",
+  "background_color": "#f5dfa8",
+  "theme_color": "#17120f",
   "icons": [
     {
       "src": "./assets/phone-icon-192.png",

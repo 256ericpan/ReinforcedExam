@@ -17,11 +17,11 @@
 
 ## reTerminal Sticky 终端
 
-| 今日 Today | 计划 Plan | 记忆确认题目 Review question |
+| 今日 Today | 计划 Plan | 记忆应援题目 Review question |
 | --- | --- | --- |
-| <a href="screenshots/terminal-today.png"><img src="screenshots/terminal-today.png" width="120" alt="终端今日页"></a> | <a href="screenshots/terminal-plan.png"><img src="screenshots/terminal-plan.png" width="120" alt="终端计划页"></a> | <a href="screenshots/terminal-review-question.png"><img src="screenshots/terminal-review-question.png" width="120" alt="终端记忆确认题目"></a> |
-| 记忆确认答案 Review answer | 待确认列表 Due list | 记录 Records |
-| <a href="screenshots/terminal-review-answer.png"><img src="screenshots/terminal-review-answer.png" width="120" alt="终端记忆确认答案"></a> | <a href="screenshots/terminal-review-list.png"><img src="screenshots/terminal-review-list.png" width="120" alt="终端待确认列表"></a> | <a href="screenshots/terminal-records.png"><img src="screenshots/terminal-records.png" width="120" alt="终端记录页"></a> |
+| <a href="screenshots/terminal-today.png"><img src="screenshots/terminal-today.png" width="120" alt="终端今日页"></a> | <a href="screenshots/terminal-plan.png"><img src="screenshots/terminal-plan.png" width="120" alt="终端计划页"></a> | <a href="screenshots/terminal-review-question.png"><img src="screenshots/terminal-review-question.png" width="120" alt="终端记忆应援题目"></a> |
+| 记忆应援答案 Review answer | 待应援列表 Due list | 记录 Records |
+| <a href="screenshots/terminal-review-answer.png"><img src="screenshots/terminal-review-answer.png" width="120" alt="终端记忆应援答案"></a> | <a href="screenshots/terminal-review-list.png"><img src="screenshots/terminal-review-list.png" width="120" alt="终端待应援列表"></a> | <a href="screenshots/terminal-records.png"><img src="screenshots/terminal-records.png" width="120" alt="终端记录页"></a> |
 
 ---
 

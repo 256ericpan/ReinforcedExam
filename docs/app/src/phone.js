@@ -550,16 +550,16 @@ function renderPhotos() {
 
 function renderHero() {
   const cycle = state.cycle || {};
-  $('hero-week').textContent = cycle.weekLabel ? `本周 · ${cycle.weekLabel}` : 'ReinforcedExam 强化考试智能体 · 周测本';
-  $('hero-headline').textContent = cycle.headline || '今天只做一件事，拿回最值的几分。';
-  $('hero-praise').textContent = cycle.praise || '拍下这次周测，让每一次失分只出现一次。';
+  $('hero-week').textContent = cycle.weekLabel ? `本周应援战报 · ${cycle.weekLabel}` : 'ReinforcedExam 热血应援团';
+  $('hero-headline').textContent = cycle.headline ? `全军出击！${cycle.headline}` : '今天只打最值的一仗，把丢掉的分数统统夺回来！';
+  $('hero-praise').textContent = cycle.praise ? `应援口号：${cycle.praise}` : '拍下这一战，让每一次失分都成为逆袭的燃料！';
   const growth = getGrowth(state) || 0;
   const level = getLevel(growth).level;
   const tasks = Array.isArray(state.tasks) ? state.tasks : [];
   const done = tasks.filter((t) => t.done).length;
   const parts = [];
   parts.push(`<span class="phone-hero-stat"><b>Lv.${esc(level)}</b> · 成长 ${esc(growth)}</span>`);
-  parts.push(`<span class="phone-hero-stat">主动作 <b>${esc(done)}/${esc(tasks.length)}</b></span>`);
+  parts.push(`<span class="phone-hero-stat">战令 <b>${esc(done)}/${esc(tasks.length)}</b></span>`);
   if (state.cycle?.scores?.length) {
     parts.push(`<span class="phone-hero-stat">${state.cycle.scores.map((s) => `${esc(s.name)} <b>${s.estimated ? '≈' : ''}${esc(s.score)}</b>`).join(' · ')}${state.cycle.scores.some((s) => s.estimated) ? ' · AI 估分' : ''}</span>`);
   }
@@ -623,10 +623,10 @@ function renderRecord() {
   const done = tasks.filter((t) => t.done).length;
 
   $('record-stats').innerHTML = `
-    <div class="phone-metric"><strong>Lv.${esc(level)}</strong><span>闯关等级</span></div>
-    <div class="phone-metric"><strong>${esc(done)}/${esc(tasks.length)}</strong><span>本周任务</span></div>
-    <div class="phone-metric"><strong>${esc(closed)}/${esc(points.length)}</strong><span>要点闭环</span></div>
-    <div class="phone-metric"><strong>${esc(focusMinutes)}<small>m</small></strong><span>专注记录</span></div>`;
+    <div class="phone-metric"><strong>Lv.${esc(level)}</strong><span>战士等级</span></div>
+    <div class="phone-metric"><strong>${esc(done)}/${esc(tasks.length)}</strong><span>本周战令</span></div>
+    <div class="phone-metric"><strong>${esc(closed)}/${esc(points.length)}</strong><span>弱点攻破</span></div>
+    <div class="phone-metric"><strong>${esc(focusMinutes)}<small>m</small></strong><span>燃烧时间</span></div>`;
 
   const minimum = buildTodayMinimum({ state, practice, now: Date.now() });
   $('focus-eyebrow').textContent = minimum.eyebrow;
@@ -640,23 +640,23 @@ function renderRecord() {
   minimumButton.dataset.minimumId = minimum.actionId;
   minimumButton.setAttribute('aria-label', `${minimum.cta.replace(' →', '')}：${minimum.title}`);
 
-  $('task-progress').textContent = `${done} / ${tasks.length} 已完成`;
+  $('task-progress').textContent = `已拿下 ${done} / ${tasks.length}`;
   if (!tasks.length) {
-    $('task-list').innerHTML = '<li><p class="phone-empty">还没有任务，先拍一次周测。</p></li>';
+    $('task-list').innerHTML = '<li><p class="phone-empty">还没有战令！先拍一份周测，军师替你排兵布阵。</p></li>';
   } else {
     $('task-list').innerHTML = tasks.map((t) => `
       <li class="task-item ${t.done ? 'is-done' : ''}">
         <label>
           <input type="checkbox" data-task-id="${esc(t.id)}" ${t.done ? 'checked' : ''}>
           <span class="task-copy">
-            <span class="task-title">${t.tier === 'main' ? '<span class="task-badge">主动作</span>' : ''}${esc(t.title || '完成一项小练习')}</span>
+            <span class="task-title">${t.tier === 'main' ? '<span class="task-badge">主线战令</span>' : ''}${esc(t.title || '完成一项小练习')}</span>
             <span class="task-meta">${esc(t.detail || '')} · ${taskMinutes(t)} 分钟 · +${taskReward(t)} 成长</span>
           </span>
         </label>
       </li>`).join('');
   }
 
-  $('learning-record-copy').textContent = `已勾任务 ${done}/${tasks.length} · 卡片复习记录 ${reviewed} 条 · 番茄 ${sessions.length} 次、${focusMinutes} 分钟。每完成一项，这里会自动更新本周记录。`;
+  $('learning-record-copy').textContent = `已拿下战令 ${done}/${tasks.length} · 卡片复习 ${reviewed} 条 · 番茄 ${sessions.length} 次、燃烧 ${focusMinutes} 分钟。每一次完成，都在为逆袭加码！`;
   renderGraph();
   renderTrainingPlan();
 }
@@ -676,7 +676,7 @@ function renderTrainingPlan() {
       <div class="plan-body">
         <span class="plan-title">${esc(d.title || '训练')}</span>
         ${d.detail ? `<span class="plan-detail">${esc(d.detail)}</span>` : ''}
-        ${d.check ? `<span class="plan-check">确认：${esc(d.check)} · ${esc(d.minutes || 15)} 分钟</span>` : `<span class="plan-check">${esc(d.minutes || 15)} 分钟</span>`}
+      ${d.check ? `<span class="plan-check">验收：${esc(d.check)} · ${esc(d.minutes || 15)} 分钟</span>` : `<span class="plan-check">${esc(d.minutes || 15)} 分钟</span>`}
       </div>
     </li>`).join('');
 }
@@ -743,7 +743,7 @@ function renderGraph() {
   if (by.other?.lost) summaryBits.push(`<span>其他失分 <b>−${esc(by.other.lost)}</b></span>`);
   const errorTypes = Object.entries(ga.errorTypes || {}).sort((a, b) => b[1] - a[1]);
   if (errorTypes[0]) summaryBits.push(`<span>最常出错：${esc(errorTypes[0][0])} ×${errorTypes[0][1]}</span>`);
-  $('graph-summary').innerHTML = summaryBits.join('') || '<span>本轮没有确认的失分数字</span>';
+    $('graph-summary').innerHTML = summaryBits.join('') || '<span>本轮没有锁定失分数字</span>';
   renderMasteryBoard(buildMasteryOverview(graph || { nodes: [] }, ga));
 
   const nodes = (ga.topNodes || []).slice(0, 4);
@@ -759,7 +759,7 @@ function renderGraph() {
       ${n.selfTest ? `<p class="graph-selftest-tag">${n.selfTest.passed ? '自测通过 · 等下次周测复验' : '自测还没过 · 回到复习要点再做一次'}</p>` : ''}
       <button class="phone-btn phone-btn--quiet graph-self-btn" type="button" data-selftest-node="${esc(n.nodeId)}">${n.selfTest?.passed ? '再测一次' : '1 分钟自测'}</button>
     </li>`).join('');
-  if (!nodes.length) $('graph-nodes').innerHTML = '<li class="phone-empty">有逐题统计，但还没有确认的考点节点。</li>';
+    if (!nodes.length) $('graph-nodes').innerHTML = '<li class="phone-empty">有逐题统计，但还没锁定考点节点。</li>';
 
   const questions = ga.questions || [];
   $('question-details').hidden = !questions.length;
@@ -1157,27 +1157,27 @@ function renderPractice() {
   const due = open.filter((i) => (i.memory?.nextDue || 0) <= now);
   const confirmations = issues.reduce((n, i) => n + (i.memory?.history?.length || 0), 0);
   $('practice-stats').innerHTML = `
-    <div class="phone-metric"><strong>${open.length}</strong><span>未解决</span></div>
-    <div class="phone-metric"><strong>${resolved.length}</strong><span>已解决</span></div>
-    <div class="phone-metric"><strong>${due.length}</strong><span>现在到期</span></div>
-    <div class="phone-metric"><strong>${confirmations}</strong><span>记忆确认</span></div>`;
-  $('practice-due-count').textContent = `${due.length} 条到期`;
-  $('practice-open-count').textContent = `${open.length} 条未解决`;
+    <div class="phone-metric"><strong>${open.length}</strong><span>未攻克</span></div>
+    <div class="phone-metric"><strong>${resolved.length}</strong><span>已攻克</span></div>
+    <div class="phone-metric"><strong>${due.length}</strong><span>立刻应援</span></div>
+    <div class="phone-metric"><strong>${confirmations}</strong><span>应援次数</span></div>`;
+  $('practice-due-count').textContent = `${due.length} 条告急`;
+  $('practice-open-count').textContent = `${open.length} 条待攻克`;
 
   const item = (issue, mode) => {
     const subject = issue.subject === 'politics' ? '道法' : '语文';
     const meta = [subject, issue.sourceTitle, issue.sourceDate].filter(Boolean).join(' · ');
     const stage = Math.max(0, Number(issue.memory?.stage) || 0);
-    const stageLabel = mode === 'resolved' ? '已解决' : mode === 'due' ? '现在该确认' : `记忆 ${Math.min(stage, EBBINGHAUS_MINUTES.length)}/${EBBINGHAUS_MINUTES.length}`;
+    const stageLabel = mode === 'resolved' ? '已攻克' : mode === 'due' ? '立刻应援！' : `记忆 ${Math.min(stage, EBBINGHAUS_MINUTES.length)}/${EBBINGHAUS_MINUTES.length}`;
     const when = mode === 'resolved'
-      ? (issue.resolvedAt ? `解决于 ${dateTimeLabel(issue.resolvedAt)}` : '已解决')
+      ? (issue.resolvedAt ? `攻下于 ${dateTimeLabel(issue.resolvedAt)}` : '已攻克')
       : mode === 'due'
-        ? `已确认 ${stage} 次 · 现在到期`
-        : `已确认 ${stage} 次 · 下次 ${dateTimeLabel(issue.memory?.nextDue)}`;
+      ? `已应援 ${stage} 次 · 立刻集合！`
+      : `已应援 ${stage} 次 · 下次集合 ${dateTimeLabel(issue.memory?.nextDue)}`;
     const actions = mode === 'resolved' ? '' : `
       <div class="issue-actions">
-        <button class="phone-btn phone-btn--primary" type="button" data-review-issue="${esc(issue.id)}">${mode === 'due' ? '开始确认' : '提前确认'}</button>
-        <button class="phone-btn phone-btn--quiet" type="button" data-resolve-issue="${esc(issue.id)}">标记已解决</button>
+    <button class="phone-btn phone-btn--primary" type="button" data-review-issue="${esc(issue.id)}">${mode === 'due' ? '立刻应援！' : '提前应援！'}</button>
+    <button class="phone-btn phone-btn--quiet" type="button" data-resolve-issue="${esc(issue.id)}">标记已攻克</button>
       </div>`;
     return `
       <li class="issue-item ${mode === 'resolved' ? 'is-resolved' : ''}">
@@ -1215,7 +1215,7 @@ function handlePracticeClick(event) {
     }
     practice = next;
     renderStateViews();
-    setStatus('practice-status', '已把这个问题的状态记为“已解决”。');
+    setStatus('practice-status', '已攻克！这个问题从弱点清单里划掉了。');
   }
 }
 
@@ -1224,7 +1224,7 @@ function openMemoryDialog(id) {
   if (!issue) return;
   memoryIssue = issue;
   $('memory-dialog-title').textContent = issue.title;
-  $('memory-meta').textContent = `${issue.subject === 'politics' ? '道法' : '语文'} · ${issue.sourceTitle || '试卷'} ${issue.sourceDate || ''} · 已确认 ${issue.memory?.stage || 0} 次`;
+  $('memory-meta').textContent = `${issue.subject === 'politics' ? '道法' : '语文'} · ${issue.sourceTitle || '试卷'} ${issue.sourceDate || ''} · 已应援 ${issue.memory?.stage || 0} 次`;
   $('memory-question').textContent = issue.checkQuestion || `不看答案，说出“${issue.title}”的解题关键。`;
   $('memory-answer').textContent = issue.checkAnswer || issue.advice || issue.evidence || '回看这份试卷的订正处。';
   $('memory-advice').textContent = issue.advice && issue.advice !== issue.checkAnswer ? `提醒：${issue.advice}` : '';
@@ -1246,12 +1246,12 @@ function rateMemory(rating) {
   renderStateViews();
   $('memory-dialog').close();
   const message = updated?.status === 'resolved'
-    ? `「${title}」完成整条艾宾浩斯曲线，已解决。`
+    ? `「${title}」打穿整条艾宾浩斯曲线，已攻克！`
     : rating === 'good'
-      ? `「${title}」记住了；下次确认：${dateTimeLabel(updated?.memory?.nextDue)}。`
+      ? `「${title}」拿下！下次应援：${dateTimeLabel(updated?.memory?.nextDue)}。`
       : rating === 'hard'
-        ? `「${title}」还有点模糊；下次确认：${dateTimeLabel(updated?.memory?.nextDue)}。`
-        : `「${title}」忘了，回到第 0 阶段；5 分钟后先再确认一次。`;
+        ? `「${title}」还差把火；下次应援：${dateTimeLabel(updated?.memory?.nextDue)}。`
+        : `「${title}」先忘掉了？没关系，回到第 0 阶段，5 分钟后重新燃一次！`;
   setStatus('practice-status', message);
   setStatus('focus-status', message);
 }
