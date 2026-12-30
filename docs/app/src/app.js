@@ -29,10 +29,10 @@ import {
 } from './views.js';
 
 const PAGE_NAMES = {
-  progress: '当前进展',
-  tasks: '待办任务',
-  practice: '随身练习',
-  focus: '番茄时钟',
+  progress: '今日战报',
+  tasks: '热血战令',
+  practice: '应援特训',
+  focus: '燃烧专注',
 };
 const TABS = Object.keys(PAGE_NAMES);
 const VALID_FILTERS = new Set(['all', 'politics', 'chinese', 'current']);
@@ -186,8 +186,8 @@ function gradeCard(cardId, grade) {
   persist();
   ui.revealedCardId = null;
   let message;
-  if (grade === 'good') message = `会了！下一次复习：${REVIEW_INTERVALS[review.level]} 天后。`;
-  else if (grade === 'hard') message = '有点模糊，明天再见。';
+  if (grade === 'good') message = `拿下了！！下一次复习：${REVIEW_INTERVALS[review.level]} 天后。`;
+  else if (grade === 'hard') message = '还差把火，明天再见。';
   else message = '不会，先记下：5 分钟后再来。';
   render({ keepScroll: true });
   showToast(message);

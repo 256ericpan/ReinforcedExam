@@ -1097,3 +1097,110 @@ body::after { color: rgba(238, 211, 154, 0.055) !important; }
   .hero-card::after { transition: transform 0.5s ease; }
   .hero-card:hover::after { transform: rotate(18deg) scale(1.06); }
 }
+
+/* ── 热血应援团主题：旧学生端、管理端、说明页共享的收束层 ─────────────────
+   主手机端还有 src/phone.css 的完整应援漫画层；这里给仍保留的旧页面
+   同一套红黄黑、硬边墨线、斜纹和零软阴影，避免终端页内嵌旧界面出戏。 */
+body:not(.phone-body) {
+  --bg: #f5dfa8;
+  --paper: #fffaf0;
+  --paper-warm: #fff1cd;
+  --ink: #17120f;
+  --ink-2: #352b24;
+  --muted: #5c4d40;
+  --line: rgba(23, 18, 15, 0.2);
+  --line-strong: rgba(23, 18, 15, 0.62);
+  --green: #cd1e31;
+  --green-deep: #7e1122;
+  --green-soft: #ffe16b;
+  --orange: #e22835;
+  --orange-deep: #9d1b18;
+  --orange-soft: #ffd447;
+  --blue: #174b91;
+  --blue-soft: #dcecff;
+  --gold: #cd1e31;
+  --gold-bright: #ffd447;
+  --gold-soft: #ffe16b;
+  --gold-ink: #7e1122;
+  --focus: #0050d2;
+  --shadow-card: 5px 5px 0 #17120f;
+  --shadow-soft: 3px 3px 0 #17120f;
+  --font-display: "Arial Black", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: var(--ink);
+  background-color: #f5dfa8;
+  background-image:
+    radial-gradient(circle, rgba(23, 18, 15, 0.16) 1.1px, transparent 1.4px),
+    radial-gradient(circle, rgba(205, 30, 49, 0.12) 1.2px, transparent 1.5px);
+  background-size: 14px 14px, 34px 34px;
+  background-position: 0 0, 7px 8px;
+}
+body:not(.phone-body)::before { color: rgba(23, 18, 15, 0.09) !important; text-shadow: none; }
+body:not(.phone-body)::after { color: rgba(23, 18, 15, 0.055) !important; }
+body:not(.phone-body) .app-shell { background: transparent; box-shadow: 0 0 0 2px #17120f; }
+body:not(.phone-body) .topbar {
+  background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0 2px, transparent 2px 9px), #17120f;
+  border-bottom: 4px solid #d92132;
+  box-shadow: 0 4px 0 #ffd447;
+}
+body:not(.phone-body) .brand-mark {
+  border: 2px solid #fff5dc;
+  border-radius: 9px;
+  background: #ffd447;
+  color: #17120f;
+  box-shadow: 2px 2px 0 #d92132;
+  text-shadow: none;
+  transform: rotate(-5deg);
+}
+body:not(.phone-body) .brand-name { color: #fff5dc; text-shadow: 2px 2px 0 #be192b; }
+body:not(.phone-body) .brand-tagline { color: #ffd447; font-weight: 800; }
+body:not(.phone-body) .xp-pill { border: 2px solid #17120f; background: #ffd447; color: #17120f; box-shadow: 2px 2px 0 #d92132; }
+body:not(.phone-body) .tabbar {
+  border-top: 3px solid #ffd447;
+  border-radius: 17px 17px 0 0;
+  background: #17120f;
+  box-shadow: 0 -4px 0 rgba(23, 18, 15, 0.24);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+body:not(.phone-body) .tab { color: #f0d49a; }
+body:not(.phone-body) .tab[aria-current="page"] { border-radius: 8px; background: #ffd447; color: #17120f; box-shadow: inset 0 -3px 0 #d92033; }
+body:not(.phone-body) .screen-head h1 { color: #17120f; text-shadow: 2.5px 2.5px 0 #ffd447; }
+body:not(.phone-body) .screen-head h1::after { color: #d92033; }
+body:not(.phone-body) .eyebrow { color: #a71428; font-weight: 900; }
+body:not(.phone-body) .hero-card {
+  border: 3px solid #17120f;
+  border-radius: 17px;
+  background:
+    repeating-linear-gradient(112deg, transparent 0 23px, rgba(255, 255, 255, 0.09) 23px 27px, transparent 27px 55px),
+    linear-gradient(140deg, #e52a3b 0%, #ba132a 53%, #37060f 100%);
+  box-shadow: 7px 7px 0 #17120f;
+}
+body:not(.phone-body) .hero-card h2 { text-shadow: 3px 3px 0 #430710; }
+body:not(.phone-body) .hero-badge { border: 2px solid #17120f; border-radius: 4px; background: #ffd447; color: #17120f; }
+body:not(.phone-body) .score-item { border: 2px solid rgba(255, 245, 220, 0.75); border-radius: 9px; background: rgba(23, 18, 15, 0.32); }
+body:not(.phone-body) .opportunity-card {
+  border: 2px solid #17120f;
+  border-radius: 15px;
+  background: linear-gradient(160deg, #fff0a2 0%, #fff9e9 68%);
+  box-shadow: 5px 5px 0 #17120f;
+}
+body:not(.phone-body) .opp-label { border-radius: 3px; background: #17120f; color: #ffe16b; }
+body:not(.phone-body) .opp-metrics span { border: 1px solid #17120f; border-radius: 4px; background: #fff1cd; color: #17120f; }
+body:not(.phone-body) .btn { border: 2px solid #17120f; border-radius: 9px; background: #fffaf0; color: #17120f; box-shadow: 3px 3px 0 #17120f; font-weight: 900; }
+body:not(.phone-body) .btn-primary { background: #d92033; color: #fff8e8; }
+body:not(.phone-body) .btn-ink { background: #ffd447; color: #17120f; }
+body:not(.phone-body) .btn-quiet { background: #fffaf0; color: #17120f; }
+body:not(.phone-body) .btn-soft { background: #ffe16b; color: #17120f; }
+body:not(.phone-body) .btn-danger { background: #b51a2b; color: #fff8e8; }
+body:not(.phone-body) .progress-panel,
+body:not(.phone-body) .wins-panel { border: 2px solid #17120f; border-radius: 15px; background: #fffaf0; box-shadow: 5px 5px 0 #17120f; color: #17120f; }
+body:not(.phone-body) .progress-panel h2,
+body:not(.phone-body) .wins-panel h2 { color: #17120f; }
+body:not(.phone-body) .point-state { border: 1px solid #17120f; border-radius: 4px; background: #e8d8a8; color: #3e3025; }
+body:not(.phone-body) .point-state.is-done { background: #17120f; color: #fff4d4; }
+body:not(.phone-body) .win-chip { border: 2px solid #17120f; border-radius: 9px; background: #fff1cd; box-shadow: 2px 2px 0 #17120f; }
+body:not(.phone-body) .task-card { border: 2px solid #17120f; border-radius: 14px; background: #fffaf0; box-shadow: 4px 4px 0 #17120f; }
+body:not(.phone-body) .task-card.is-main { background: linear-gradient(135deg, #ffe16b 0%, #ffd23f 54%, #ffb414 100%); }
+body:not(.phone-body) .timer-card { border: 2px solid #17120f; border-radius: 15px; background: #fffaf0; box-shadow: 5px 5px 0 #17120f; }
+body:not(.phone-body) .sheet { border: 3px solid #17120f; border-radius: 15px; background: #fff8e7; box-shadow: 8px 8px 0 #17120f; }
+body:not(.phone-body) .sheet::backdrop { background: rgba(24, 6, 10, 0.78); -webkit-backdrop-filter: none; backdrop-filter: none; }
