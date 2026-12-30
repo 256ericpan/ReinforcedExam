@@ -61,13 +61,13 @@ std::string subject_label(const std::string &subject)
 std::string rating_label(const std::string &rating)
 {
     if (rating == "good") {
-        return "记住了！";
+        return "记住了";
     }
     if (rating == "hard") {
-        return "还差把火";
+        return "有点模糊";
     }
     if (rating == "again") {
-        return "再燃一次";
+        return "忘了";
     }
     return rating.empty() ? "已记录" : rating;
 }
@@ -183,16 +183,16 @@ void draw_top_bar(Canvas &canvas, const UiView &view)
 
     std::string status;
     if (view.apWifi && view.apServer) {
-        status = "应援中";
+        status = "热点已开";
         if (view.pendingEvents > 0) {
             status += " · 待回传 " + std::to_string(view.pendingEvents) + " 条";
         } else {
-            status += view.hasPack ? " · 已同步" : " · 等战报";
+            status += view.hasPack ? " · 已同步" : " · 等待同步";
         }
     } else if (view.apWifi) {
-        status = "应援中 · 异常";
+        status = "热点已开 · 服务异常";
     } else {
-        status = "应援休整中";
+        status = "热点未启动";
     }
     int width = text_width(f16(), status);
     const int status_max_width = kScreenW - 2 * kMargin - brand_width - 8;
@@ -206,8 +206,8 @@ void draw_top_bar(Canvas &canvas, const UiView &view)
 void draw_tabs(Canvas &canvas, const UiState &state,
                std::vector<Hotzone> &hotzones)
 {
-    static const char *const labels[kUiPageCount] = {"今日战报", "热血特训", "记忆应援",
-                                                     "战绩记录"};
+    static const char *const labels[kUiPageCount] = {"今日", "计划", "记忆确认",
+                                                     "记录"};
     static const UiAction actions[kUiPageCount] = {
         UiAction::TabToday, UiAction::TabPlan, UiAction::TabReview,
         UiAction::TabRecords};
@@ -233,10 +233,10 @@ void draw_tabs(Canvas &canvas, const UiState &state,
 void render_today(Canvas &canvas, const UiView &view)
 {
     if (!view.hasPack || view.pack == nullptr) {
-        draw_empty_block(canvas, 136, "应援战报还没送到！",
-                         {"先在手机周测本完成诊断，",
-                          "再连应援频道，点「与 Sticky 同步」！",
-                          "频道名和密码见「战绩记录」页。"},
+        draw_empty_block(canvas, 136, "还没有学习包",
+                         {"在手机上周测本完成诊断后，",
+                          "连接 Sticky 热点并点「与 Sticky 同步」。",
+                          "热点名称和密码见「记录」页。"},
                          192);
         return;
     }
@@ -272,10 +272,10 @@ void render_today(Canvas &canvas, const UiView &view)
 
     int y = divider_y + 8;
     draw_text_line(canvas, kMargin, y, f16(), GrayLevel::DarkGray,
-                   "头号逆袭机会", kContentW);
+                   "这周最值得补的地方", kContentW);
     y += 22;
     const std::string opportunity_title =
-        pack.exam.opportunity.title.empty() ? "暂未锁定逆袭机会"
+        pack.exam.opportunity.title.empty() ? "还没找到最值得补的地方"
                                             : pack.exam.opportunity.title;
     draw_text_line(canvas, kMargin, y, f24(), GrayLevel::Black,
                    opportunity_title, kContentW);
@@ -288,7 +288,7 @@ void render_today(Canvas &canvas, const UiView &view)
     }
     y += 8;
     draw_text_line(canvas, kMargin, y, f16(), GrayLevel::DarkGray,
-                   "今日应援任务", kContentW);
+                   "今天先做这一件", kContentW);
     y += 22;
     const StudyTask *task = pack.activeTask();
     if (task != nullptr) {
@@ -313,12 +313,12 @@ void render_today(Canvas &canvas, const UiView &view)
         }
     } else {
         draw_text_line(canvas, kMargin, y, f16(), GrayLevel::DarkGray,
-                       "今日战令已清空！去休息，明天再战！", kContentW);
+                       "今天没有未完成的任务。休息一下，明天再说。", kContentW);
     }
 
     canvas.draw_line(kMargin, 666, kScreenW - kMargin - 1, 666, GrayLevel::DarkGray);
     const std::string stats =
-        "待应援 " + std::to_string(view.due.size()) + " 题  ·  待攻克战令 " +
+        "待复习 " + std::to_string(view.due.size()) + " 题  ·  未完成任务 " +
         std::to_string(pack.pendingTaskCount()) + " 个";
     draw_text_line(canvas, kMargin, 674, f16(), GrayLevel::Black, stats,
                    kContentW);
@@ -330,9 +330,9 @@ void render_plan(Canvas &canvas, const UiView &view, const UiState &state,
                  std::vector<Hotzone> &hotzones)
 {
     if (!view.hasPack || view.pack == nullptr) {
-        draw_empty_block(canvas, 136, "还没有热血特训！",
-                         {"先在手机周测本完成诊断，",
-                          "再连应援频道，点「与 Sticky 同步」！"},
+        draw_empty_block(canvas, 136, "还没有训练计划",
+                         {"在手机上周测本完成诊断后，",
+                          "连接 Sticky 热点并点「与 Sticky 同步」。"},
                          192);
         return;
     }
@@ -340,7 +340,7 @@ void render_plan(Canvas &canvas, const UiView &view, const UiState &state,
     const int pages = ui_plan_pages(&pack);
     const int page = safe_page(state.planPage, pages);
 
-    draw_text_line(canvas, kMargin, 48, f24(), GrayLevel::Black, "热血特训",
+    draw_text_line(canvas, kMargin, 48, f24(), GrayLevel::Black, "训练计划",
                    300);
     const std::string indicator =
         std::to_string(page + 1) + " / " + std::to_string(pages);
@@ -348,17 +348,17 @@ void render_plan(Canvas &canvas, const UiView &view, const UiState &state,
     draw_text_line(canvas, kScreenW - kMargin - indicator_width, 55, f16(),
                    GrayLevel::DarkGray, indicator, indicator_width);
     const std::string summary =
-        "战令 " + std::to_string(pack.doneTaskCount()) + "/" +
-        std::to_string(pack.tasks.size()) + " 已拿下  ·  待攻克 " +
-        std::to_string(pack.pendingTaskCount()) + " 项  ·  待应援 " +
+        "任务 " + std::to_string(pack.doneTaskCount()) + "/" +
+        std::to_string(pack.tasks.size()) + " 已完成  ·  待办 " +
+        std::to_string(pack.pendingTaskCount()) + " 项  ·  待确认 " +
         std::to_string(view.due.size()) + " 题";
     draw_text_line(canvas, kMargin, 80, f16(), GrayLevel::DarkGray, summary,
                    kContentW);
 
     if (pack.trainingPlan.empty()) {
-        draw_empty_block(canvas, 168, "还没有热血特训！",
-                         {"这份学习包里没有特训安排。",
-                          "在手机同步时就能生成热血计划！"},
+        draw_empty_block(canvas, 168, "还没有训练计划",
+                         {"这份学习包里没有训练安排。",
+                          "可以在手机同步时生成训练计划。"},
                          224);
         return;
     }
@@ -389,9 +389,9 @@ void render_plan(Canvas &canvas, const UiView &view, const UiState &state,
                               f16(), GrayLevel::Black, day.detail, 2, 20);
         }
         const std::string check =
-            day.check.empty() ? "按作战路线完成今天的特训" : day.check;
+            day.check.empty() ? "按计划完成当天的练习" : day.check;
         draw_text_line(canvas, text_x, card_y + 96, f16(),
-                       GrayLevel::DarkGray, "验收：" + check, text_width_limit);
+                       GrayLevel::DarkGray, "检查：" + check, text_width_limit);
     }
     draw_pager(canvas, page, pages, UiAction::PlanPrev, UiAction::PlanNext,
                hotzones);
@@ -418,7 +418,7 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
             break;
         }
     }
-    std::string meta = "记忆应援";
+    std::string meta = "记忆确认";
     if (position >= 0) {
         meta += " · 第 " + std::to_string(position + 1) + " / " +
                 std::to_string(view.due.size()) + " 题";
@@ -439,7 +439,7 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
 
     if (state.reviewView == 1) {
         draw_text_line(canvas, kMargin, 116, f16(), GrayLevel::DarkGray,
-                       "先看题，再把答案喊出来！", kContentW);
+                       "先看题，再想答案", kContentW);
         const std::string question =
             issue.checkQuestion.empty() ? "（没有题目内容，可直接看答案）"
                                         : issue.checkQuestion;
@@ -453,10 +453,10 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
                               GrayLevel::Black, question, 8, 24);
         }
         add_button(canvas, kMargin, kActionY, 132, kActionH, UiAction::ReviewBack, 0,
-                   "返回战场", ButtonStyle::Secondary, hotzones);
+                   "返回列表", ButtonStyle::Secondary, hotzones);
         add_button(canvas, kMargin + 140, kActionY, kContentW - 140, kActionH,
                    UiAction::ReviewShowAnswer, 0,
-                   "亮出答案！", ButtonStyle::Primary, hotzones);
+                   "显示答案", ButtonStyle::Primary, hotzones);
         return;
     }
 
@@ -493,16 +493,16 @@ void render_review_detail(Canvas &canvas, const UiView &view, const UiState &sta
         if (available > 0) {
             const int max_lines = std::min(available, 3);
             draw_text_wrapped(canvas, kMargin, advice_y, kContentW, f16(),
-                              GrayLevel::DarkGray, "军师提示：" + issue.advice,
+                              GrayLevel::DarkGray, "提示：" + issue.advice,
                               max_lines, 21);
         }
     }
 
-    add_button(canvas, kMargin, kActionY, 144, 62, UiAction::RateGood, 0, "记住了！",
+    add_button(canvas, kMargin, kActionY, 144, 62, UiAction::RateGood, 0, "记住了",
                ButtonStyle::Primary, hotzones);
-    add_button(canvas, kMargin + 152, kActionY, 144, 62, UiAction::RateHard, 0, "还差把火",
+    add_button(canvas, kMargin + 152, kActionY, 144, 62, UiAction::RateHard, 0, "有点模糊",
                ButtonStyle::Dark, hotzones);
-    add_button(canvas, kMargin + 304, kActionY, 144, 62, UiAction::RateAgain, 0, "再燃一次",
+    add_button(canvas, kMargin + 304, kActionY, 144, 62, UiAction::RateAgain, 0, "忘了",
                ButtonStyle::Light, hotzones);
 }
 
@@ -510,9 +510,9 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
                    std::vector<Hotzone> &hotzones)
 {
     if (!view.hasPack || view.pack == nullptr) {
-        draw_empty_block(canvas, 136, "现在没有需要应援的记忆！",
-                         {"先从手机同步一份应援战报！",
-                          "连上频道后，在周测本点「与 Sticky 同步」。"},
+        draw_empty_block(canvas, 136, "还没有待确认的记忆",
+                         {"请先从手机同步学习包。",
+                          "连接 Sticky 热点后，在周测本点「与 Sticky 同步」。"},
                          192);
         return;
     }
@@ -526,7 +526,7 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
     }
 
     const std::string left =
-        "待应援 " + std::to_string(view.due.size()) + " 题  ·  本轮已应援 " +
+        "待确认 " + std::to_string(view.due.size()) + " 题  ·  本轮已确认 " +
         std::to_string(view.confirmed) + " 题";
     draw_text_line(canvas, kMargin, 50, f16(), GrayLevel::Black, left, kContentW);
     if (!state.toast.empty()) {
@@ -540,16 +540,16 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
     if (view.due.empty()) {
         std::vector<std::string> lines;
         if (view.confirmed > 0) {
-            lines.push_back("本轮已应援 " + std::to_string(view.confirmed) +
+            lines.push_back("本轮已确认 " + std::to_string(view.confirmed) +
                             " 题");
         } else {
-            lines.push_back("这份学习包里没有需要应援的题目。");
+            lines.push_back("这份学习包里没有待确认的题目。");
         }
-        lines.push_back("手机同步后会送来下一轮战报！");
+        lines.push_back("手机同步后会带来下一轮内容。");
         if (!state.toast.empty()) {
             lines.push_back(state.toast);
         }
-        draw_empty_block(canvas, 148, "现在没有需要应援的记忆！", lines, 204);
+        draw_empty_block(canvas, 148, "现在没有待确认的记忆", lines, 204);
         return;
     }
 
@@ -576,7 +576,7 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
         if (issue.stage > 0) {
             meta += " · 第 " + std::to_string(issue.stage) + " 阶段";
         }
-        meta += " · 点按立刻应援！";
+        meta += " · 点按开始确认";
         draw_text_line(canvas, 28, row_y + 37, f16(), GrayLevel::DarkGray, meta,
                        kContentW - 24);
         hotzones.push_back(Hotzone{kMargin, row_y, kContentW, 62,
@@ -590,7 +590,7 @@ void render_review(Canvas &canvas, const UiView &view, const UiState &state,
 
 void render_records(Canvas &canvas, const UiView &view)
 {
-    draw_text_line(canvas, kMargin, 48, f24(), GrayLevel::Black, "战绩记录", 200);
+    draw_text_line(canvas, kMargin, 48, f24(), GrayLevel::Black, "记录", 200);
     const std::string pending =
         "待回传 " + std::to_string(view.pendingEvents) + " 条";
     int pending_width = text_width(f24(), pending);
@@ -602,11 +602,11 @@ void render_records(Canvas &canvas, const UiView &view)
 
     const std::string pack_line =
         view.hasPack && view.pack != nullptr
-            ? "战报：" + view.pack->packId
-            : "战报：还没送到";
+            ? "学习包：" + view.pack->packId
+            : "学习包：尚未同步";
     const std::string sync_line =
-        view.lastSyncAt > 0 ? "上次集结 " + relative_time(view.nowMs, view.lastSyncAt)
-                            : "上次集结 —";
+        view.lastSyncAt > 0 ? "上次同步 " + relative_time(view.nowMs, view.lastSyncAt)
+                            : "上次同步 —";
     int sync_width = text_width(f16(), sync_line);
     if (sync_width > 170) {
         sync_width = 170;
@@ -616,11 +616,11 @@ void render_records(Canvas &canvas, const UiView &view)
     draw_text_line(canvas, kScreenW - kMargin - sync_width, 82, f16(), GrayLevel::DarkGray,
                    sync_line, sync_width);
 
-    draw_text_line(canvas, kMargin, 108, f16(), GrayLevel::DarkGray, "最近应援",
+    draw_text_line(canvas, kMargin, 108, f16(), GrayLevel::DarkGray, "最近确认",
                    kContentW);
     if (view.recent.empty()) {
         draw_text_line(canvas, kMargin, 138, f16(), GrayLevel::DarkGray,
-                       "还没有应援战绩！在「记忆应援」里拿下一题，这里就会亮起来！",
+                       "还没有确认记录。在「记忆确认」里完成一题后会出现在这里。",
                        kContentW);
     } else {
         int y = 132;
@@ -656,7 +656,7 @@ void render_records(Canvas &canvas, const UiView &view)
     const int inner_x = kMargin + 12;
     const int inner_w = kContentW - 24;
     draw_text_line(canvas, inner_x, box_y + 8, f16(), GrayLevel::DarkGray,
-                   "应援频道", inner_w);
+                   "手机同步", inner_w);
     if (view.apWifi && view.apServer) {
         draw_text_line(canvas, inner_x, box_y + 32, f24(), GrayLevel::Black,
                        "热点  " + view.apSsid, inner_w);
@@ -665,15 +665,15 @@ void render_records(Canvas &canvas, const UiView &view)
         draw_text_line(canvas, inner_x, box_y + 102, f16(), GrayLevel::Black,
                        "地址  http://192.168.4.1", inner_w);
         draw_text_wrapped(canvas, inner_x, box_y + 132, inner_w, f16(), GrayLevel::DarkGray,
-                          "连上频道后，在手机周测本「应援」页点「与 Sticky 同步」", 3, 22);
+                          "连上热点后，在手机周测本「终端」页点「与 Sticky 同步」", 3, 22);
     } else {
         const std::string reason =
-            view.apError.empty() ? "应援频道没开！重启设备再试一次！"
-                                 : "应援频道 " + view.apSsid + " 未启动：" + view.apError;
+            view.apError.empty() ? "热点尚未启动，请重启后再试。"
+                                 : "热点 " + view.apSsid + " 未启动：" + view.apError;
         draw_text_wrapped(canvas, inner_x, box_y + 32, inner_w, f16(), GrayLevel::Black,
                           reason, 2, 21);
         draw_text_wrapped(canvas, inner_x, box_y + 86, inner_w, f16(), GrayLevel::DarkGray,
-                       "离线看题和记忆应援不受影响；想同步就重启设备再试。",
+                       "离线学习与记忆确认不受影响；联网请重启设备后再试。",
                        3, 21);
         if (!view.apPassword.empty()) {
             draw_text_line(canvas, inner_x, box_y + 156, f16(),
@@ -692,7 +692,7 @@ void draw_error_in_top_bar(Canvas &canvas, const std::string &error)
         return;
     }
     canvas.fill_rect(124, 0, kScreenW - 124, 44, GrayLevel::Black);
-    draw_text_line(canvas, 132, 14, f16(), GrayLevel::White, "警报！" + error,
+    draw_text_line(canvas, 132, 14, f16(), GrayLevel::White, "注意：" + error,
                    kScreenW - 140);
 }
 
@@ -754,16 +754,16 @@ void ui_render_sleep(Canvas &canvas)
 
     canvas.draw_line(kMargin, 184, kScreenW - kMargin - 1, 184, GrayLevel::DarkGray);
     draw_text_centered(canvas, kMargin, 226, kContentW, f24(), GrayLevel::Black,
-                       "应援暂停！蓄力中", kContentW);
+                       "先歇一会儿吧", kContentW);
     draw_text_centered(canvas, kMargin, 294, kContentW, f24(), GrayLevel::Black,
-                       "按 AI 键！满血复活", kContentW);
+                       "准备好了，按 AI 键回来", kContentW);
     draw_text_centered(canvas, kMargin, 356, kContentW, f16(), GrayLevel::DarkGray,
-                       "电池供电，休息 2 分钟自动蓄力", kContentW);
+                       "电池供电时，无操作 2 分钟自动休眠", kContentW);
     draw_text_centered(canvas, kMargin, 392, kContentW, f16(), GrayLevel::DarkGray,
-                       "战报和记忆已封印在设备里", kContentW);
+                       "学习包与记忆确认已保存在设备里", kContentW);
     canvas.draw_line(kMargin, 470, kScreenW - kMargin - 1, 470, GrayLevel::DarkGray);
     draw_text_centered(canvas, kMargin, 502, kContentW, f16(), GrayLevel::DarkGray,
-                       "长按 AI 键 2 秒，立刻蓄力", kContentW);
+                       "长按 AI 键约 2 秒可手动休眠", kContentW);
     draw_text_centered(canvas, kMargin, 540, kContentW, f16(), GrayLevel::DarkGray,
-                       "醒来再同步，继续逆袭！", kContentW);
+                       "重新开机后，手机可以再次同步", kContentW);
 }

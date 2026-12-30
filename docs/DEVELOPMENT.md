@@ -20,15 +20,15 @@
 
 ```mermaid
 flowchart LR
-    P["手机 · 周测本<br/>拍卷 / 诊断 / 问题本"] -->|"POST /api/pack"| S["Sticky · 电子纸<br/>今日 / 计划 / 记忆应援"]
+    P["手机 · 周测本<br/>拍卷 / 诊断 / 问题本"] -->|"POST /api/pack"| S["Sticky · 电子纸<br/>今日 / 计划 / 记忆确认"]
     S -->|"GET /api/results"| P
     P -->|"合并结果 · ACK · 新 pack"| S
     S --- F["内部 flash<br/>A/B 学习包 + A/B 状态"]
 ```
 
-一次手机端「与应援终端同步！」是严格顺序的事务：
+一次手机端「与 Sticky 同步」是严格顺序的事务：
 
-1. `GET /api/results` 拉回设备上的记忆应援事件；
+1. `GET /api/results` 拉回设备上的记忆确认事件；
 2. 按 `baseRevision` / `baseDone` 校验并合并到手机问题本 / 本周任务；
 3. 保存成功后 `POST /api/results/ack` 确认已处理的序号；
 4. 用合并后的状态生成并 `POST /api/pack` 最新学习包。
@@ -38,12 +38,12 @@ flowchart LR
 逻辑 Canvas 为 **480×800 竖屏**；`sticky_display.cpp` 在发送面板前做竖屏到 800×480 原生帧缓冲的软件旋转，`sticky_touch.cpp` 将 GT911 坐标变换到同一竖屏坐标系。
 
 - 顶部黑条 44 px：产品名 + 热点 / 待回传 / 同步状态；
-- 底部四标签：**今日战报 / 热血特训 / 记忆应援 / 战绩记录**，每个触控区 120×68 px；
+- 底部四标签：**今日 / 计划 / 记忆确认 / 记录**，每个触控区 120×68 px；
 - 所有可点击区高度 ≥56 px；点击和水平滑动均可切换标签；
-- **今日战报**：试卷标题 / 日期、头号逆袭机会、今日应援任务、待应援与待攻克战令数；
-- **热血特训**：每页 3 个训练日卡片（标题、说明、分钟、验收），战令概览只读；
-- **记忆应援**：每页 6 道到期问题；点题 → 看题 → 亮出答案 → `记住了！ / 还差把火 / 再燃一次`；同一 `packId` 内已确认的题不再显示；
-- **战绩记录**：待回传、最近应援、战报 ID、上次集结时间、SoftAP 名称 / 密码 / `http://192.168.4.1`。
+- **今日**：试卷标题 / 日期、最大提升机会、今日主动作、待确认与未完成任务数；
+- **计划**：每页 3 个训练日卡片（标题、说明、分钟、检查），任务概览只读；
+- **记忆确认**：每页 6 道到期问题；点题 → 看题 → 显示答案 → `记住了 / 有点模糊 / 忘了`；同一 `packId` 内已确认的题不再显示；
+- **记录**：待回传、最近确认、packId、上次同步时间、SoftAP 名称 / 密码 / `http://192.168.4.1`。
 
 中文点阵字体来自 Noto Sans SC（SIL OFL 1.1）：16 px Medium + 24 px Bold，GB2312 常用字和标点共 7,565 字形；字体缺失字符显示 `?`，不支持 emoji。字体生成器：`tools/gen_cjk_font.py`；许可：[`main/ui/fonts/OFL.txt`](../main/ui/fonts/OFL.txt)。
 
@@ -59,7 +59,7 @@ flowchart LR
 ## 4. SoftAP + HTTP 同步接口
 
 - 热点：`Shifen-Sticky-XXXX`（XXXX 为 STA MAC 末两字节大写十六进制）；
-- WPA2-PSK 密码：首次启动生成 8 位随机密码并保存到 NVS；显示在终端「战绩记录」页，不写日志；
+- WPA2-PSK 密码：首次启动生成 8 位随机密码并保存到 NVS；显示在终端「记录」页，不写日志；
 - HTTP 端口 80；所有响应包含 `Access-Control-Allow-Origin: *` 与 `Cache-Control: no-store`；
 - `OPTIONS` 返回 204，允许 `Content-Type`。
 
@@ -74,7 +74,7 @@ flowchart LR
 
 学习包校验：`schemaVersion == 1`、非空 `packId`、非空 `exam.title`；issues ≤64、tasks ≤32、plan ≤24；issue id 唯一且有 `id`/`revision`。错误为 `{"ok":false,"error":"…"}` 并带明确 HTTP 状态码。
 
-记忆应援事件格式：
+记忆确认事件格式：
 
 ```json
 {"seq":1,"kind":"review","packId":"cycle-1-3","issueId":"issue-001",
@@ -149,11 +149,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File test\host\run_host_tests.ps1
 
 真机已验证：ESP32-S3 rev0.2 / 8 MB PSRAM / 32 MB flash、SSD1677、GT911、SoftAP `Shifen-Sticky-XXXX`、从 `shifen` 分区重启恢复、真实手机 `file://` 单文件同步、`记住了` 由设备回到手机（手机显示「收到 1 条记录，采用 1 条」，设备事件队列清空，下一包问题数从 7 变 6）。竖屏 480×800 固件也已烧录启动通过。**改版前**的完整合并镜像（SHA-256 `B2DD2E53FFC3BF50B117B62DBBA71B4EFA56BF0F7383A8118FE78B171EFE3B0C`）已通过 COM30 烧录到 0x0：启动日志确认 8 MB PSRAM、SSD1677、GT911、SoftAP、原有学习包（8592 bytes）与 UI 首帧正常。自动休眠、USB 供电保持和 AI 键长按 / 唤醒尚待人工实际操作验证。
 
-**热血主题改版（2026-12-30）**：`idf.py build` 成功，`idf.py merge-bin` 生成新的完整镜像 `release/ReinforcedExam-1.0.0-full.bin`：2,139,200 bytes，SHA-256 `FB2BF90F07BDF92FFA54018FA1C7DCD09FC0F6649843C5F936512ABEB22B0965`；首字节 `E9`、`0x8000` 分区表 magic `AA 50`，host 15 个预览画面通过。**这个主题版镜像尚未烧入真机验证**：构建时 COM30 不在线，唯一的 COM20 是 MAC `28:84:85:22:dd:40` 的另一块 ESP32-S3，不能当 Sticky 烧录。重新接上 Sticky 后，需先 `0x0` 烧入当前 release 镜像并确认启动与中文文案显示正常，才能勾选投稿表单的“真机实测”。
+**应援团文案改版（2026-12-30）**：`idf.py build` 成功，`idf.py merge-bin` 生成新的完整镜像 `release/ReinforcedExam-1.0.0-full.bin`：2,139,200 bytes，SHA-256 `576CD152E233B2C5FB1063002C1F899ED3437BC1CEF655D3A783F822F441F844`；首字节 `E9`、`0x8000` 分区表 magic `AA 50`，host 15 个预览画面通过。界面保留了应援团视觉，但撤掉了战争隐喻、空喊口号和过度鸡血文案，改为具体、克制、不评判的鼓励。**这个新镜像尚未烧入真机验证**：构建时 COM30 不在线，唯一的 COM20 是 MAC `28:84:85:22:dd:40` 的另一块 ESP32-S3，不能当 Sticky 烧录。重新接上 Sticky 后，需先 `0x0` 烧入当前 release 镜像并确认启动与中文文案显示正常，才能勾选投稿表单的“真机实测”。
 
 ## 9. 已知边界与后续
 
-- 终端「热血特训」页是只读的；任务勾选回传（task events）未实现，记忆应援事件正常回传；
+- 终端「计划」页是只读的；任务勾选回传（task events）未实现，记忆确认事件正常回传；
 - 自动休眠（电池供电 2 分钟无操作）与 AI 键唤醒已实现、编译并烧录到真机，但断电 / 按键的完整操作链尚未人工复核；没有屏上可调的超时 / 电源菜单；USB 供电时不自动休眠；
 - 同一 packId 内已确认题目不能重看，也没有“浏览全部 / 再测”；
 - 中文只覆盖 GB2312 + 额外标点，不支持 emoji；超出文本用省略号截断；

@@ -17,7 +17,7 @@
         <span class="brand-mark" aria-hidden="true">强</span>
         <span class="brand-text">
           <span class="brand-name">ReinforcedExam</span>
-          <span class="brand-tagline">使用说明 · 热血应援团手册</span>
+          <span class="brand-tagline">使用说明 · 冒险手册</span>
         </span>
       </div>
       <nav class="admin-links" aria-label="页面导航">
@@ -40,7 +40,7 @@
         <ol class="guide-steps">
           <li>在「备份」页的“模型连接”填入 DeepSeek API Key（默认 <code>deepseek-flash</code>），保存并“测试连接”。</li>
           <li>回「拍卷」：拍原卷、答题卡、老师讲评（最多 6 张），填两科分数，点“让 DeepSeek 看图诊断，更新本周”。</li>
-          <li>在「本周」看唯一主动作、知识图谱失分热区与逐题统计；对热区点“1 分钟自测”并记下“答对了/还差把火”。</li>
+          <li>在「本周」看唯一主动作、知识图谱失分热区与逐题统计；对热区点“1 分钟自测”并记下“答对了/还不会”。</li>
           <li>「学习」就是原来的用户端（同机同数据子页）：任务、卡片自测、番茄都在这里做。</li>
           <li>诊断完到「备份」→“备份到百度网盘”→ 系统分享面板选百度网盘保存 JSON。备份不含 API Key。</li>
         </ol>
@@ -57,7 +57,7 @@
           <div class="role-card">
             <span class="role-mark role-mark-green">辞典</span>
             <strong>用户端</strong>
-            <p>孩子每天打开：看今日战报、勾待办、抽随身卡、开燃烧专注。</p>
+            <p>孩子每天打开：看当前进展、勾待办、抽随身卡、开番茄时钟。</p>
           </div>
         </div>
       </section>
@@ -88,17 +88,17 @@
       <section class="admin-card" aria-labelledby="guide-student-title">
         <h2 id="guide-student-title">学生端：四个板块</h2>
         <dl class="guide-terms">
-          <div><dt>今日战报</dt><dd>卷面证据、唯一的头号逆袭机会、成长值/等级、三个复习要点的闭环进度。</dd></div>
-          <div><dt>热血战令</dt><dd>按优先级排好的主线/支线。勾选完成会加成长值；点「开始番茄」会把任务带进时钟。</dd></div>
-          <div><dt>应援特训</dt><dd>今日卡包：翻面看答案，选「不会 / 还差把火 / 拿下了！」。按间隔复习；每周时政关键词自动入包。</dd></div>
-          <div><dt>燃烧专注</dt><dd>15 / 25 / 40 分钟；选择任务、开始/暂停/重置；铃响后确认完成，才拿任务成长值。</dd></div>
+          <div><dt>当前进展</dt><dd>卷面证据、唯一的最大提升机会、成长值/等级、三个复习要点的闭环进度。</dd></div>
+          <div><dt>待办任务</dt><dd>按优先级排好的主线/支线。勾选完成会加成长值；点「开始番茄」会把任务带进时钟。</dd></div>
+          <div><dt>随身练习</dt><dd>今日卡包：翻面看答案，选「不会 / 有点模糊 / 会了」。按间隔复习；每周时政关键词自动入包。</dd></div>
+          <div><dt>番茄时钟</dt><dd>15 / 25 / 40 分钟；选择任务、开始/暂停/重置；铃响后确认完成，才拿任务成长值。</dd></div>
         </dl>
         <p class="admin-hint">一周节奏：周末看诊断 → 周一到周五每天 15–25 分钟 → 周末复测 → 下一次周测结账。</p>
       </section>
 
       <section class="admin-card" aria-labelledby="guide-weekly-title">
         <h2 id="guide-weekly-title">每周时政关键词</h2>
-        <p class="guide-copy">道法时政包在 <code>data/weekly-keywords.json</code>。每期以 <code>publishedOn</code> 标记发布日期；应用启动时自动选「发布日期不晚于今天」的最新一期，并把每个关键词变成一张应援特训卡。</p>
+        <p class="guide-copy">道法时政包在 <code>data/weekly-keywords.json</code>。每期以 <code>publishedOn</code> 标记发布日期；应用启动时自动选「发布日期不晚于今天」的最新一期，并把每个关键词变成一张随身练习卡。</p>
         <p class="guide-copy">每周更新：在 <code>packs</code> 数组里加入新一期（或运行 <code>node scripts/add-weekly-keywords.mjs 新周包.json</code>）。旧卡仍会按 SRS 复习。当前内置的是 12.21–12.27 的 5 个关键词，均附公开报道来源。</p>
       </section>
 

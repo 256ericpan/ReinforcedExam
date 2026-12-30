@@ -1,8 +1,8 @@
 {
   "id": "./phone.html",
-  "name": "ReinforcedExam 强化考试智能体 · 热血应援团周测本",
+  "name": "ReinforcedExam 强化考试智能体 · 应援团周测本",
   "short_name": "ReinforcedExam",
-  "description": "拍下战报，AI 军师看穿失分弱点，用最小行动和记忆应援一路逆袭！",
+  "description": "拍下这次的卷子，让 DeepSeek 帮你看看哪里还能补上；每天只做一小步，把不会的慢慢变成会的。",
   "lang": "zh-CN",
   "dir": "ltr",
   "start_url": "./phone.html?source=pwa",

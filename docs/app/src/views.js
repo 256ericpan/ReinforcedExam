@@ -95,7 +95,7 @@ export function renderCurrent(state) {
           <p class="eyebrow">${esc(cycle.weekLabel)} · 周测循环</p>
           ${cycle.isDemo ? '<span class="demo-chip">演示档案</span>' : ''}
         </div>
-        <h1 id="screen-title">今日战报</h1>
+        <h1 id="screen-title">当前进展</h1>
         <p class="screen-sub">${esc(cycle.testDateLabel)} 周测 · 下次 ${esc(cycle.nextTestLabel)}</p>
       </header>
 
@@ -210,7 +210,7 @@ export function renderTasks(state, ui) {
 
   return `
     <section class="screen screen-tasks" aria-labelledby="screen-title" data-screen="tasks">
-      ${screenHead('本周路线', '热血战令', '按优先级排好了。先做第一件，剩下的会自己变轻。')}
+      ${screenHead('本周路线', '待办任务', '按优先级排好了。先做第一件，剩下的会自己变轻。')}
 
       <section class="task-summary" aria-label="本周任务进度">
         <div class="task-summary-top">
@@ -271,7 +271,7 @@ export function renderPractice(state, ui, pack, now) {
       </section>` : `
       <section class="week-pack week-pack-empty">
         <h2>本周时政待更新</h2>
-        <p>每周一发布新一期；发布后会自己走进你的应援特训。</p>
+        <p>每周一发布新一期；发布后会自己走进你的随身练习。</p>
       </section>`;
 
   let cardArea;
@@ -307,17 +307,17 @@ export function renderPractice(state, ui, pack, now) {
               <strong>不会</strong><small>5 分钟后再来</small>
             </button>
             <button type="button" class="grade grade-hard" data-action="grade-card" data-grade="hard" data-card="${esc(current.id)}">
-              <strong>还差把火</strong><small>明天再见</small>
+              <strong>有点模糊</strong><small>明天再见</small>
             </button>
             <button type="button" class="grade grade-good" data-action="grade-card" data-grade="good" data-card="${esc(current.id)}">
-              <strong>拿下了！</strong><small>按节奏复习</small>
+              <strong>会了</strong><small>按节奏复习</small>
             </button>
           </div>` : ''}
       </article>`;
   } else {
     const elsewhere = filter !== 'all' && dueAll.length > 0
       ? `<p>这个分类清空了，其他分类还有 ${dueAll.length} 张。</p>`
-      : `<p>不会的、模糊的，明天会再来找你。今天可以去把热血战令做掉一件。</p>`;
+      : `<p>不会的、模糊的，明天会再来找你。今天可以去把待办任务做掉一件。</p>`;
     cardArea = `
       <div class="deck-empty">
         <span class="deck-empty-mark" aria-hidden="true">✓</span>
@@ -350,7 +350,7 @@ export function renderPractice(state, ui, pack, now) {
 
   return `
     <section class="screen screen-practice" aria-labelledby="screen-title" data-screen="practice">
-      ${screenHead('口袋里的记忆', '应援特训', '3 分钟抽一轮。不会的卡，明天还会再来找你。')}
+      ${screenHead('口袋里的记忆', '随身练习', '3 分钟抽一轮。不会的卡，明天还会再来找你。')}
 
       ${packBanner}
 
@@ -401,7 +401,7 @@ export function renderFocus(state, timer) {
 
   return `
     <section class="screen screen-focus" aria-labelledby="screen-title" data-screen="focus">
-      ${screenHead('一次只做一件事', '燃烧专注', '把 25 分钟给一道题，不用想整周的事。')}
+      ${screenHead('一次只做一件事', '番茄时钟', '把 25 分钟给一道题，不用想整周的事。')}
 
       <section class="focus-task-box" aria-labelledby="focus-task-label">
         <label id="focus-task-label" for="focus-task">这一轮，只做这一件事</label>

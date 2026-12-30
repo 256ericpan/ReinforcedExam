@@ -509,7 +509,7 @@
 }
 
 /* ==========================================================================
-   热血应援团主题 · 原创漫画分镜 / 喊麦式应援 / 硬边墨线 / 红黄黑金
+   应援团主题 · 原创漫画分镜 / 真诚留言 / 硬边墨线 / 红黄墨色
    只用 CSS gradient 绘制网点、斜纹和冲击线；不使用第三方角色或原作图。
    ========================================================================== */
 .phone-body {
@@ -602,7 +602,7 @@
   box-shadow: 0 0 0 24px rgba(255, 212, 71, 0.08);
 }
 .phone-hero::after {
-  content: "开战!!";
+  content: "我们在!!";
   position: absolute;
   z-index: 2;
   top: 10px;
@@ -621,7 +621,7 @@
   pointer-events: none;
 }
 .phone-hero .phone-eyebrow {
-  padding-right: 84px;
+  padding-right: 100px;
   color: #ffe16b;
   font-size: 11px;
   font-weight: 900;
@@ -649,6 +649,38 @@
 }
 .phone-hero-stat b { color: #a81528; font-weight: 900; }
 
+/* a small, taped cheer-squad note between the hero and the upload sheet */
+.phone-cheer-note {
+  position: relative;
+  margin: 13px 5px 0;
+  padding: 19px 15px 13px;
+  border: 2px solid #17120f;
+  border-radius: 4px;
+  background: #fff0a8;
+  box-shadow: 3px 3px 0 #17120f;
+  transform: rotate(-0.5deg);
+}
+.phone-cheer-note::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 76px;
+  height: 18px;
+  border: 1px solid rgba(23, 18, 15, 0.14);
+  background: rgba(255, 255, 255, 0.62);
+  transform: translateX(-50%) rotate(1.5deg);
+}
+.phone-cheer-note p { margin: 0; }
+.phone-cheer-note .phone-cheer-note-label {
+  margin-bottom: 4px;
+  color: #8c1324;
+  font-size: 10.5px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+}
+.phone-cheer-note p:last-child { color: #30251a; font-size: 12.5px; font-weight: 600; line-height: 1.75; }
+
 /* section headings: big ink type, yellow misregistration and hazard stripe */
 .phone-view-head { padding-top: 21px; }
 .phone-view-head::before {
@@ -658,7 +690,7 @@
   height: 9px;
   margin-bottom: 9px;
   border-radius: 2px;
-  background: repeating-linear-gradient(135deg, #17120f 0 5px, #e3293b 5px 11px);
+  background: repeating-linear-gradient(135deg, #d92033 0 5px, #ffd447 5px 11px);
   transform: skewX(-22deg);
 }
 .phone-view-head .phone-eyebrow { color: #a71428; font-weight: 900; letter-spacing: 0.1em; }

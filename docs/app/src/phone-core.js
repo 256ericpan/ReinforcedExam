@@ -186,15 +186,15 @@ export function buildMasteryOverview(graph, assessment) {
 // then a one-minute self-test on an unpassed weak node, then one school task.
 // Demo data never becomes an action; a real paper always comes first.
 export function buildTodayMinimum({ state, practice, now = Date.now() } = {}) {
-  const eyebrow = '今日唯一战令';
+  const eyebrow = '今天先做这一件';
   const cycle = state?.cycle;
   if (!cycle || cycle.isDemo === true || cycle.archived === true) {
     return {
       kind: 'capture', actionId: '', minutes: 1, eyebrow,
-      title: '先把战报拍下来！',
-      detail: '不用抄错题本：拍下卷面，让 AI 军师锁定最值得攻下的 1 个失分点！',
-      why: '先看清战场，再决定今天燃哪一仗！',
-      cta: '拍下战报，立刻开战 →',
+      title: '先拍下这次的卷子',
+      detail: '不用抄错题本。拍下卷面，让 DeepSeek 帮你看看，哪一处最值得先补。',
+      why: '不用一次解决所有问题，先看清楚这一步可以怎么走。',
+      cta: '去拍这次的卷子 →',
     };
   }
 
@@ -210,9 +210,9 @@ export function buildTodayMinimum({ state, practice, now = Date.now() } = {}) {
     return {
       kind: 'memory', actionId: String(nextIssue.id || ''), minutes: 1, eyebrow,
       title: nextIssue.title || '现在到期的记忆确认',
-      detail: '先不看答案，把那道题的解法喊出来，再点开对照！',
-      why: `${due.length} 条记忆告急 · 先攻这一条 · 约 1 分钟`,
-      cta: '1 分钟应援确认 →',
+      detail: '先不看答案，试着自己回忆一遍；想不起来也没关系，再点开对照。',
+      why: `${due.length} 条今天到期 · 先看这一条 · 约 1 分钟`,
+      cta: '花 1 分钟复习这一题 →',
     };
   }
 
@@ -227,9 +227,9 @@ export function buildTodayMinimum({ state, practice, now = Date.now() } = {}) {
     return {
       kind: 'selftest', actionId: String(weak.nodeId), minutes: 1, eyebrow,
       title: weak.title || '自测一个失分点',
-      detail: 'AI 只出 2 道小题：先在草稿上作答，再来对答案！',
+      detail: 'AI 只出 2 道小题：先试着自己写一写，再对答案。',
       why: `${weak.subjectLabel || '本科'}${weak.cluster ? ` · ${weak.cluster}` : ''}${lost > 0 ? ` · 卷面失 ${lost} 分` : ''} · 约 1 分钟`,
-      cta: '开始 1 分钟应援特训 →',
+      cta: '花 1 分钟小测一下 →',
     };
   }
 
@@ -242,18 +242,18 @@ export function buildTodayMinimum({ state, practice, now = Date.now() } = {}) {
     return {
       kind: 'task', actionId: String(task.id || ''), minutes, eyebrow,
       title: task.title || '完成今天的主线任务',
-      detail: task.detail || '只做这一步！拿下之后回来点一下，今天就算凯旋！',
+      detail: task.detail || '只做这一步。做完回来点一下，给自己一个交代。',
       why: `${task.why || cycle.opportunity?.title || '来自本次周测'} · 约 ${minutes} 分钟${boost}`,
-      cta: '我拿下了，记一笔 →',
+      cta: '我完成了，记一笔 →',
     };
   }
 
   return {
     kind: 'done', actionId: '', minutes: 0, eyebrow,
-    title: '今日战令全部清空！',
-    detail: '不用再加量。想保持手感，就翻一翻错题；不想学，现在就去休息！',
-    why: '今天这一战，你已经赢了自己一次！',
-    cta: '查看已攻克的难题 →',
+    title: '今天这一件，已经做好了',
+    detail: '不用再加量。想保持手感，就翻翻错题；不想学，现在就可以休息。',
+    why: '完成今天这一小步，就已经在往前走。',
+    cta: '看看已经解决的问题 →',
   };
 }
 
