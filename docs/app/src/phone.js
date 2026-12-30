@@ -1916,10 +1916,38 @@ function downloadText(filename, text) {
   window.setTimeout(() => URL.revokeObjectURL(url), 10_000);
 }
 
+async function shareBackupWithNativeApp(filename, text) {
+  const capacitor = window.Capacitor;
+  const plugin = capacitor?.Plugins;
+  if (!plugin?.Filesystem || !plugin?.Share || capacitor.isNativePlatform?.() !== true) return false;
+  try {
+    const written = await plugin.Filesystem.writeFile({
+      path: filename,
+      data: text,
+      directory: 'CACHE',
+      encoding: 'utf8',
+    });
+    await plugin.Share.share({
+      title: 'ReinforcedExam 周测本备份',
+      text: '选择【百度网盘】或其他位置保存学习记录。',
+      files: [written.uri],
+      dialogTitle: '保存或分享 JSON 备份',
+    });
+    return true;
+  } catch (error) {
+    console.warn('native backup share unavailable', error);
+    return false;
+  }
+}
+
 async function handleShareBackup() {
   try {
     const filename = backupFileName(new Date());
     const text = makeBackupText();
+    if (await shareBackupWithNativeApp(filename, text)) {
+      setStatus('backup-status', '已打开系统分享：选择【百度网盘】或其他应用保存即可。');
+      return;
+    }
     const file = new File([text], filename, { type: 'application/json' });
     let canShare = false;
     try {
@@ -1951,9 +1979,15 @@ async function handleShareBackup() {
   }
 }
 
-function handleDownloadBackup() {
+async function handleDownloadBackup() {
   try {
-    downloadText(backupFileName(new Date()), makeBackupText());
+    const filename = backupFileName(new Date());
+    const text = makeBackupText();
+    if (await shareBackupWithNativeApp(filename, text)) {
+      setStatus('backup-status', '已打开系统分享：选择保存位置即可。');
+      return;
+    }
+    downloadText(filename, text);
     setStatus('backup-status', '已下载 JSON 备份。可在文件管理里分享到百度网盘保存。');
   } catch (error) {
     setStatus('backup-status', `备份失败：${error.message || error}`, true);
